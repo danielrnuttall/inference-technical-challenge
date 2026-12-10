@@ -1,0 +1,883 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "last_updated": "2026-12-10",
+    "license_note": "Facts (artist/title/album/year) compiled from public knowledge and spot-checked against MusicBrainz; ratings are subjective.",
+    "name": "occasions (playlist rules)",
+    "source": "Hand-curated by project author",
+    "id_prefix": "o_",
+    "curated_ratings": "All rule values (energy ranges and curves, preferred/excluded genres, lengths) are subjective curated rules; edit them to change how playlists are built.",
+    "energy_curve_note": "energy_curve lists the target energy (1-10) at evenly spaced points through the playlist; interpolate to the playlist length.",
+    "record_count": 12
+  },
+  "occasions": [
+    {
+      "id": "o_braai",
+      "occasion": "Braai (barbecue)",
+      "aliases": [
+        "braai",
+        "bbq",
+        "barbecue",
+        "barbeque",
+        "cookout",
+        "grill",
+        "potjie"
+      ],
+      "description": "A South African braai: daylight to dusk around the fire with mates. Warm, groovy and singalong-friendly; avoid anything too dark or punishing.",
+      "target_moods": [
+        "groovy",
+        "warm",
+        "uplifting",
+        "joyful",
+        "laid_back",
+        "gritty"
+      ],
+      "energy_curve": [
+        5,
+        6,
+        7,
+        7,
+        6,
+        7,
+        6,
+        5
+      ],
+      "energy_range": {
+        "min": 5,
+        "max": 8
+      },
+      "min_danceability": 4,
+      "preferred_genre_ids": [
+        "g_blues_rock",
+        "g_funk",
+        "g_soul",
+        "g_afro_fusion",
+        "g_reggae",
+        "g_hard_rock",
+        "g_desert_rock",
+        "g_stoner_rock",
+        "g_psychedelic_funk",
+        "g_latin_rock",
+        "g_bossa_nova"
+      ],
+      "excluded_genre_ids": [
+        "g_doom_metal",
+        "g_fado"
+      ],
+      "excluded_moods": [
+        "frantic",
+        "melancholic"
+      ],
+      "ideal_length": {
+        "min_tracks": 15,
+        "max_tracks": 25,
+        "approx_minutes_assuming_4min_tracks": [
+          60,
+          100
+        ]
+      },
+      "max_tracks_per_artist": 2,
+      "sequencing_rules": [
+        "Open mid-energy and welcoming (arrival, drinks).",
+        "Build to the groove-heavy peak when the fire is going.",
+        "Keep at least one South African track in every five.",
+        "Place a relaxed track after each peak for conversation.",
+        "No more than two tracks in a row from the same genre."
+      ]
+    },
+    {
+      "id": "o_house_party",
+      "occasion": "House party",
+      "aliases": [
+        "party",
+        "house party",
+        "pre-drinks",
+        "pregame",
+        "dance",
+        "friends over"
+      ],
+      "description": "Dancefloor-friendly, high-energy and recognisable; keep people moving.",
+      "target_moods": [
+        "euphoric",
+        "groovy",
+        "energetic",
+        "playful",
+        "joyful"
+      ],
+      "energy_curve": [
+        6,
+        7,
+        8,
+        8,
+        9,
+        8,
+        9,
+        8
+      ],
+      "energy_range": {
+        "min": 6,
+        "max": 10
+      },
+      "min_danceability": 6,
+      "preferred_genre_ids": [
+        "g_funk",
+        "g_electronic",
+        "g_psychedelic_pop",
+        "g_soul",
+        "g_garage_rock",
+        "g_neo_psychedelia",
+        "g_hard_rock",
+        "g_blues_rock"
+      ],
+      "excluded_genre_ids": [
+        "g_doom_metal",
+        "g_fado",
+        "g_jazz",
+        "g_singer_songwriter",
+        "g_film_score"
+      ],
+      "excluded_moods": [
+        "melancholic",
+        "hypnotic"
+      ],
+      "ideal_length": {
+        "min_tracks": 20,
+        "max_tracks": 30,
+        "approx_minutes_assuming_4min_tracks": [
+          80,
+          120
+        ]
+      },
+      "max_tracks_per_artist": 2,
+      "sequencing_rules": [
+        "Start at 6-7 to let guests arrive.",
+        "Alternate a very danceable track with a rock stomper.",
+        "Peak around two-thirds through.",
+        "Avoid more than two slow tracks in a row; keep danceability high."
+      ]
+    },
+    {
+      "id": "o_road_trip",
+      "occasion": "Road trip",
+      "aliases": [
+        "road trip",
+        "roadtrip",
+        "long drive",
+        "highway",
+        "drive to the coast",
+        "garden route",
+        "cruising"
+      ],
+      "description": "Long-haul driving music: sing-alongs, riffs and open-road feel, with occasional lulls so passengers can rest.",
+      "target_moods": [
+        "driving",
+        "uplifting",
+        "groovy",
+        "epic",
+        "energetic"
+      ],
+      "energy_curve": [
+        6,
+        7,
+        8,
+        7,
+        6,
+        8,
+        7,
+        6
+      ],
+      "energy_range": {
+        "min": 5,
+        "max": 9
+      },
+      "min_danceability": 3,
+      "preferred_genre_ids": [
+        "g_desert_rock",
+        "g_stoner_rock",
+        "g_hard_rock",
+        "g_blues_rock",
+        "g_neo_psychedelia",
+        "g_psychedelic_rock",
+        "g_afro_fusion",
+        "g_indie_rock"
+      ],
+      "excluded_genre_ids": [
+        "g_fado"
+      ],
+      "excluded_moods": [],
+      "ideal_length": {
+        "min_tracks": 20,
+        "max_tracks": 30,
+        "approx_minutes_assuming_4min_tracks": [
+          80,
+          120
+        ]
+      },
+      "max_tracks_per_artist": 3,
+      "sequencing_rules": [
+        "Start with an anthem to set the mood.",
+        "Place a longer, hypnotic piece in the middle for the stretch of highway.",
+        "Alternate singalongs and riff-heavy tracks.",
+        "Finish on a high or an easy cruise for arrival."
+      ]
+    },
+    {
+      "id": "o_romantic_dinner",
+      "occasion": "Romantic dinner",
+      "aliases": [
+        "date night",
+        "romantic dinner",
+        "dinner for two",
+        "anniversary",
+        "candlelit"
+      ],
+      "description": "Intimate, warm and low-key: conversation-friendly with sensual or tender moments. Nothing loud or abrasive.",
+      "target_moods": [
+        "romantic",
+        "sensual",
+        "warm",
+        "mellow",
+        "soulful",
+        "dreamy"
+      ],
+      "energy_curve": [
+        3,
+        3,
+        4,
+        3,
+        4,
+        3,
+        2,
+        2
+      ],
+      "energy_range": {
+        "min": 1,
+        "max": 5
+      },
+      "min_danceability": 1,
+      "preferred_genre_ids": [
+        "g_soul",
+        "g_jazz",
+        "g_bossa_nova",
+        "g_chanson",
+        "g_canzone_italiana",
+        "g_fado",
+        "g_singer_songwriter",
+        "g_psychedelic_funk",
+        "g_reggae"
+      ],
+      "excluded_genre_ids": [
+        "g_heavy_metal",
+        "g_doom_metal",
+        "g_stoner_rock",
+        "g_desert_rock",
+        "g_hard_rock",
+        "g_garage_rock",
+        "g_electronic"
+      ],
+      "excluded_moods": [
+        "heavy",
+        "gritty",
+        "frantic",
+        "driving"
+      ],
+      "ideal_length": {
+        "min_tracks": 12,
+        "max_tracks": 18,
+        "approx_minutes_assuming_4min_tracks": [
+          48,
+          72
+        ]
+      },
+      "max_tracks_per_artist": 2,
+      "sequencing_rules": [
+        "Begin soft and conversational (aperitif).",
+        "Keep energy flat between 3 and 4 through the main course.",
+        "Allow a slow, romantic peak toward dessert.",
+        "Mix in French, Italian or Portuguese tracks when they fit the mood."
+      ]
+    },
+    {
+      "id": "o_dinner_party",
+      "occasion": "Dinner party (with friends)",
+      "aliases": [
+        "dinner party",
+        "dinner with friends",
+        "supper",
+        "hosting",
+        "background dinner music"
+      ],
+      "description": "Warm background music for hosting: groovy but never intrusive, with variety so there is something for everyone.",
+      "target_moods": [
+        "groovy",
+        "laid_back",
+        "warm",
+        "cool",
+        "playful"
+      ],
+      "energy_curve": [
+        3,
+        4,
+        4,
+        5,
+        5,
+        4,
+        4,
+        3
+      ],
+      "energy_range": {
+        "min": 2,
+        "max": 6
+      },
+      "min_danceability": 4,
+      "preferred_genre_ids": [
+        "g_psychedelic_funk",
+        "g_soul",
+        "g_jazz",
+        "g_bossa_nova",
+        "g_funk",
+        "g_neo_psychedelia",
+        "g_psychedelic_pop",
+        "g_afro_fusion",
+        "g_chanson",
+        "g_canzone_italiana",
+        "g_latin_rock"
+      ],
+      "excluded_genre_ids": [
+        "g_heavy_metal",
+        "g_doom_metal",
+        "g_stoner_rock",
+        "g_garage_rock",
+        "g_hard_rock"
+      ],
+      "excluded_moods": [
+        "heavy",
+        "frantic",
+        "gritty"
+      ],
+      "ideal_length": {
+        "min_tracks": 15,
+        "max_tracks": 25,
+        "approx_minutes_assuming_4min_tracks": [
+          60,
+          100
+        ]
+      },
+      "max_tracks_per_artist": 2,
+      "sequencing_rules": [
+        "Open with something mellow and welcoming.",
+        "Raise the groove slightly while dessert/drinks are served.",
+        "Avoid abrupt tempo changes; keep vocals light so guests can talk."
+      ]
+    },
+    {
+      "id": "o_workout",
+      "occasion": "Workout / gym",
+      "aliases": [
+        "workout",
+        "gym",
+        "training",
+        "run",
+        "running",
+        "lifting",
+        "cardio",
+        "exercise"
+      ],
+      "description": "High-energy, driving tempo to push through sets.",
+      "target_moods": [
+        "energetic",
+        "driving",
+        "frantic",
+        "defiant",
+        "heavy",
+        "euphoric"
+      ],
+      "energy_curve": [
+        6,
+        7,
+        8,
+        9,
+        9,
+        8,
+        9,
+        10,
+        7
+      ],
+      "energy_range": {
+        "min": 7,
+        "max": 10
+      },
+      "min_danceability": 4,
+      "preferred_genre_ids": [
+        "g_hard_rock",
+        "g_heavy_metal",
+        "g_desert_rock",
+        "g_heavy_psych",
+        "g_garage_rock",
+        "g_electronic",
+        "g_funk",
+        "g_stoner_rock"
+      ],
+      "excluded_genre_ids": [
+        "g_jazz",
+        "g_fado",
+        "g_bossa_nova",
+        "g_singer_songwriter",
+        "g_soul"
+      ],
+      "excluded_moods": [
+        "mellow",
+        "dreamy",
+        "melancholic",
+        "laid_back"
+      ],
+      "ideal_length": {
+        "min_tracks": 15,
+        "max_tracks": 25,
+        "approx_minutes_assuming_4min_tracks": [
+          60,
+          100
+        ]
+      },
+      "max_tracks_per_artist": 3,
+      "sequencing_rules": [
+        "Warm-up: 2-3 tracks at energy 6-7.",
+        "Main set: energy 8-10 with high tempo feel.",
+        "Finish with 1-2 cool-down tracks around energy 5-6 if the list is long."
+      ]
+    },
+    {
+      "id": "o_chill_sunday",
+      "occasion": "Chill Sunday",
+      "aliases": [
+        "chill",
+        "sunday",
+        "lazy sunday",
+        "lazy afternoon",
+        "relax",
+        "unwind",
+        "easy morning",
+        "coffee"
+      ],
+      "description": "A slow, lazy day: warm, mellow and unhurried; nothing that demands attention.",
+      "target_moods": [
+        "laid_back",
+        "mellow",
+        "warm",
+        "dreamy",
+        "nostalgic"
+      ],
+      "energy_curve": [
+        2,
+        3,
+        3,
+        4,
+        4,
+        3,
+        3,
+        2
+      ],
+      "energy_range": {
+        "min": 1,
+        "max": 5
+      },
+      "min_danceability": 1,
+      "preferred_genre_ids": [
+        "g_neo_psychedelia",
+        "g_psychedelic_pop",
+        "g_soul",
+        "g_psychedelic_funk",
+        "g_jazz",
+        "g_reggae",
+        "g_blues_rock",
+        "g_singer_songwriter",
+        "g_afro_fusion",
+        "g_psychedelic_rock"
+      ],
+      "excluded_genre_ids": [
+        "g_heavy_metal",
+        "g_doom_metal"
+      ],
+      "excluded_moods": [
+        "frantic",
+        "heavy",
+        "gritty"
+      ],
+      "ideal_length": {
+        "min_tracks": 15,
+        "max_tracks": 25,
+        "approx_minutes_assuming_4min_tracks": [
+          60,
+          100
+        ]
+      },
+      "max_tracks_per_artist": 2,
+      "sequencing_rules": [
+        "Keep energy mostly between 2 and 4.",
+        "Alternate vocals-forward and instrumental tracks.",
+        "Avoid abrupt peaks."
+      ]
+    },
+    {
+      "id": "o_deep_focus",
+      "occasion": "Deep focus (work/coding)",
+      "aliases": [
+        "focus",
+        "coding",
+        "work",
+        "study",
+        "deep work",
+        "concentration",
+        "programming",
+        "flow state"
+      ],
+      "description": "Hypnotic, repetitive and mostly wordless or low-lyrical-content music to sustain concentration.",
+      "target_moods": [
+        "hypnotic",
+        "dreamy",
+        "mellow",
+        "spacey",
+        "cool"
+      ],
+      "energy_curve": [
+        3,
+        4,
+        4,
+        5,
+        5,
+        4,
+        4,
+        3
+      ],
+      "energy_range": {
+        "min": 1,
+        "max": 6
+      },
+      "min_danceability": 1,
+      "preferred_genre_ids": [
+        "g_heavy_psych",
+        "g_space_rock",
+        "g_psychedelic_rock",
+        "g_jazz",
+        "g_electronic",
+        "g_psychedelic_funk",
+        "g_stoner_rock",
+        "g_neo_psychedelia",
+        "g_desert_blues"
+      ],
+      "excluded_genre_ids": [
+        "g_fado",
+        "g_canzone_italiana",
+        "g_chanson",
+        "g_reggae"
+      ],
+      "excluded_moods": [
+        "frantic",
+        "playful"
+      ],
+      "ideal_length": {
+        "min_tracks": 10,
+        "max_tracks": 20,
+        "approx_minutes_assuming_4min_tracks": [
+          40,
+          80
+        ]
+      },
+      "max_tracks_per_artist": 3,
+      "sequencing_rules": [
+        "Prefer instrumental or low-lyric tracks.",
+        "Keep tempo steady; avoid sudden changes.",
+        "Long tracks are welcome here."
+      ]
+    },
+    {
+      "id": "o_late_night_drive",
+      "occasion": "Late-night drive",
+      "aliases": [
+        "night drive",
+        "late night",
+        "after dark",
+        "midnight drive",
+        "drive home"
+      ],
+      "description": "Moody, hypnotic and cinematic music for empty roads after dark.",
+      "target_moods": [
+        "hypnotic",
+        "moody",
+        "dreamy",
+        "epic",
+        "melancholic"
+      ],
+      "energy_curve": [
+        4,
+        5,
+        5,
+        6,
+        5,
+        4,
+        5,
+        4
+      ],
+      "energy_range": {
+        "min": 3,
+        "max": 7
+      },
+      "min_danceability": 1,
+      "preferred_genre_ids": [
+        "g_psychedelic_rock",
+        "g_space_rock",
+        "g_heavy_psych",
+        "g_desert_rock",
+        "g_stoner_rock",
+        "g_neo_psychedelia",
+        "g_electronic",
+        "g_chanson",
+        "g_desert_blues",
+        "g_blues_rock"
+      ],
+      "excluded_genre_ids": [
+        "g_fado",
+        "g_canzone_italiana"
+      ],
+      "excluded_moods": [
+        "frantic",
+        "joyful",
+        "playful"
+      ],
+      "ideal_length": {
+        "min_tracks": 12,
+        "max_tracks": 20,
+        "approx_minutes_assuming_4min_tracks": [
+          48,
+          80
+        ]
+      },
+      "max_tracks_per_artist": 3,
+      "sequencing_rules": [
+        "Start moody and mid-tempo.",
+        "Insert one long hypnotic piece mid-list.",
+        "End on something wistful."
+      ]
+    },
+    {
+      "id": "o_sundowners",
+      "occasion": "Sundowners / beach sunset",
+      "aliases": [
+        "sundowners",
+        "sunset",
+        "beach",
+        "camps bay",
+        "golden hour",
+        "rooftop drinks",
+        "summer evening"
+      ],
+      "description": "Golden-hour drinks: breezy, sun-soaked and optimistic, easy to talk over.",
+      "target_moods": [
+        "laid_back",
+        "warm",
+        "uplifting",
+        "dreamy",
+        "groovy",
+        "nostalgic"
+      ],
+      "energy_curve": [
+        3,
+        4,
+        5,
+        5,
+        6,
+        5,
+        4,
+        4
+      ],
+      "energy_range": {
+        "min": 3,
+        "max": 7
+      },
+      "min_danceability": 4,
+      "preferred_genre_ids": [
+        "g_neo_psychedelia",
+        "g_psychedelic_pop",
+        "g_psychedelic_funk",
+        "g_reggae",
+        "g_afro_fusion",
+        "g_soul",
+        "g_bossa_nova",
+        "g_garage_rock",
+        "g_latin_rock"
+      ],
+      "excluded_genre_ids": [
+        "g_heavy_metal",
+        "g_doom_metal"
+      ],
+      "excluded_moods": [
+        "heavy",
+        "frantic",
+        "gritty"
+      ],
+      "ideal_length": {
+        "min_tracks": 15,
+        "max_tracks": 22,
+        "approx_minutes_assuming_4min_tracks": [
+          60,
+          88
+        ]
+      },
+      "max_tracks_per_artist": 2,
+      "sequencing_rules": [
+        "Begin gently as people arrive.",
+        "Ease up slightly while the sun sets and the groove settles.",
+        "End on something warm and wistful."
+      ]
+    },
+    {
+      "id": "o_pre_gig_warmup",
+      "occasion": "Pre-gig warm-up / band rehearsal vibe",
+      "aliases": [
+        "pre gig",
+        "warm up",
+        "warm-up",
+        "before the show",
+        "rehearsal",
+        "backstage",
+        "load-in",
+        "soundcheck"
+      ],
+      "description": "Heavy, riff-first music to get a band and crowd in the right headspace before a psych/stoner set.",
+      "target_moods": [
+        "heavy",
+        "driving",
+        "hypnotic",
+        "gritty",
+        "epic",
+        "defiant"
+      ],
+      "energy_curve": [
+        5,
+        6,
+        7,
+        8,
+        8,
+        9,
+        8,
+        9
+      ],
+      "energy_range": {
+        "min": 5,
+        "max": 10
+      },
+      "min_danceability": 1,
+      "preferred_genre_ids": [
+        "g_stoner_rock",
+        "g_desert_rock",
+        "g_doom_metal",
+        "g_heavy_psych",
+        "g_psychedelic_rock",
+        "g_space_rock",
+        "g_hard_rock",
+        "g_garage_rock",
+        "g_heavy_metal"
+      ],
+      "excluded_genre_ids": [
+        "g_fado",
+        "g_bossa_nova",
+        "g_chanson",
+        "g_canzone_italiana",
+        "g_reggae"
+      ],
+      "excluded_moods": [
+        "mellow",
+        "romantic",
+        "laid_back"
+      ],
+      "ideal_length": {
+        "min_tracks": 12,
+        "max_tracks": 20,
+        "approx_minutes_assuming_4min_tracks": [
+          48,
+          80
+        ]
+      },
+      "max_tracks_per_artist": 3,
+      "sequencing_rules": [
+        "Build steadily from 5 to 9.",
+        "Include at least one long hypnotic track in the middle.",
+        "Finish on an anthem."
+      ]
+    },
+    {
+      "id": "o_rainy_day",
+      "occasion": "Rainy day",
+      "aliases": [
+        "rainy day",
+        "rain",
+        "stormy",
+        "cape winter",
+        "grey day",
+        "cosy",
+        "cozy",
+        "moody day",
+        "winter"
+      ],
+      "description": "Cosy, introspective and slightly melancholic: music to listen to with a hot drink while it pours.",
+      "target_moods": [
+        "melancholic",
+        "mellow",
+        "dreamy",
+        "moody",
+        "warm",
+        "soulful"
+      ],
+      "energy_curve": [
+        3,
+        3,
+        4,
+        3,
+        2,
+        3,
+        4,
+        3
+      ],
+      "energy_range": {
+        "min": 1,
+        "max": 5
+      },
+      "min_danceability": 1,
+      "preferred_genre_ids": [
+        "g_singer_songwriter",
+        "g_soul",
+        "g_psychedelic_rock",
+        "g_jazz",
+        "g_fado",
+        "g_neo_psychedelia",
+        "g_blues_rock",
+        "g_psychedelic_pop",
+        "g_chanson",
+        "g_reggae"
+      ],
+      "excluded_genre_ids": [
+        "g_heavy_metal",
+        "g_electronic"
+      ],
+      "excluded_moods": [
+        "frantic",
+        "joyful",
+        "playful"
+      ],
+      "ideal_length": {
+        "min_tracks": 12,
+        "max_tracks": 20,
+        "approx_minutes_assuming_4min_tracks": [
+          48,
+          80
+        ]
+      },
+      "max_tracks_per_artist": 2,
+      "sequencing_rules": [
+        "Keep energy at or below 5.",
+        "Start with warm tracks, drift towards the introspective.",
+        "Avoid abrupt changes of tempo."
+      ]
+    }
+  ]
+}

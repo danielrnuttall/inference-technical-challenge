@@ -1,0 +1,1403 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "last_updated": "2026-12-10",
+    "license_note": "Facts (artist/title/album/year) compiled from public knowledge and spot-checked against MusicBrainz; ratings are subjective.",
+    "name": "artists",
+    "source": "Compiled by project author from public knowledge; checked against MusicBrainz where possible",
+    "id_prefix": "a_",
+    "notes": "active_years.to = null means ongoing (or unknown when 'from' is also null). Year fields are omitted (null) where not confidently known. related_artist_ids are curated stylistic links, not an official taxonomy.",
+    "record_count": 72
+  },
+  "artists": [
+    {
+      "id": "a_black_sabbath",
+      "name": "Black Sabbath",
+      "country": "United Kingdom",
+      "active_years": {
+        "from": 1968,
+        "to": 2025
+      },
+      "genre_ids": [
+        "g_doom_metal",
+        "g_heavy_metal",
+        "g_hard_rock"
+      ],
+      "related_artist_ids": [
+        "a_pink_floyd",
+        "a_led_zeppelin",
+        "a_sleep",
+        "a_electric_wizard",
+        "a_kyuss"
+      ],
+      "bio": "Birmingham band whose down-tuned, heavy riffs on their early 1970s albums became the blueprint for doom metal and stoner rock."
+    },
+    {
+      "id": "a_pink_floyd",
+      "name": "Pink Floyd",
+      "country": "United Kingdom",
+      "active_years": {
+        "from": 1965,
+        "to": 2014
+      },
+      "genre_ids": [
+        "g_psychedelic_rock",
+        "g_space_rock"
+      ],
+      "related_artist_ids": [
+        "a_hawkwind",
+        "a_tame_impala",
+        "a_black_sabbath",
+        "a_led_zeppelin"
+      ],
+      "bio": "London band that moved from UK psychedelia to expansive, atmospheric concept albums such as The Dark Side of the Moon and Wish You Were Here."
+    },
+    {
+      "id": "a_jimi_hendrix",
+      "name": "Jimi Hendrix",
+      "country": "United States",
+      "active_years": {
+        "from": 1963,
+        "to": 1970
+      },
+      "genre_ids": [
+        "g_psychedelic_rock",
+        "g_blues_rock"
+      ],
+      "related_artist_ids": [
+        "a_the_doors",
+        "a_cream",
+        "a_funkadelic",
+        "a_rival_sons",
+        "a_wolfmother"
+      ],
+      "bio": "Guitarist and songwriter who redefined electric guitar in the late 1960s with the Jimi Hendrix Experience."
+    },
+    {
+      "id": "a_the_doors",
+      "name": "The Doors",
+      "country": "United States",
+      "active_years": {
+        "from": 1965,
+        "to": 1973
+      },
+      "genre_ids": [
+        "g_psychedelic_rock",
+        "g_blues_rock"
+      ],
+      "related_artist_ids": [
+        "a_jimi_hendrix",
+        "a_jefferson_airplane",
+        "a_wolfmother"
+      ],
+      "bio": "Los Angeles band led by Jim Morrison, mixing organ-driven psychedelic rock with blues and poetry."
+    },
+    {
+      "id": "a_hawkwind",
+      "name": "Hawkwind",
+      "country": "United Kingdom",
+      "active_years": {
+        "from": 1969,
+        "to": null,
+        "ongoing": true
+      },
+      "genre_ids": [
+        "g_space_rock",
+        "g_psychedelic_rock"
+      ],
+      "related_artist_ids": [
+        "a_pink_floyd",
+        "a_monster_magnet",
+        "a_earthless",
+        "a_black_sabbath"
+      ],
+      "bio": "Pioneering British space rock band known for hypnotic, driving riffs and sci-fi imagery."
+    },
+    {
+      "id": "a_kyuss",
+      "name": "Kyuss",
+      "country": "United States",
+      "active_years": {
+        "from": 1987,
+        "to": 1995
+      },
+      "genre_ids": [
+        "g_desert_rock",
+        "g_stoner_rock"
+      ],
+      "related_artist_ids": [
+        "a_queens_of_the_stone_age",
+        "a_sleep",
+        "a_fu_manchu",
+        "a_black_sabbath",
+        "a_earthless"
+      ],
+      "bio": "Palm Desert band that defined desert rock with huge, fuzzy, groove-heavy riffs; alumni went on to Queens of the Stone Age and others."
+    },
+    {
+      "id": "a_queens_of_the_stone_age",
+      "name": "Queens of the Stone Age",
+      "country": "United States",
+      "active_years": {
+        "from": 1996,
+        "to": null,
+        "ongoing": true
+      },
+      "genre_ids": [
+        "g_desert_rock",
+        "g_stoner_rock",
+        "g_hard_rock"
+      ],
+      "related_artist_ids": [
+        "a_kyuss",
+        "a_eagles_of_death_metal",
+        "a_the_black_keys"
+      ],
+      "bio": "Josh Homme's band, taking desert-rock grooves into sleek, dangerous, radio-friendly hard rock."
+    },
+    {
+      "id": "a_sleep",
+      "name": "Sleep",
+      "country": "United States",
+      "active_years": {
+        "from": 1990,
+        "to": null,
+        "ongoing": true
+      },
+      "genre_ids": [
+        "g_stoner_rock",
+        "g_doom_metal"
+      ],
+      "related_artist_ids": [
+        "a_black_sabbath",
+        "a_electric_wizard",
+        "a_kyuss",
+        "a_elder"
+      ],
+      "bio": "California band whose slow, monolithic riffs made them a cornerstone of stoner doom (hiatus 1998-2009)."
+    },
+    {
+      "id": "a_electric_wizard",
+      "name": "Electric Wizard",
+      "country": "United Kingdom",
+      "active_years": {
+        "from": 1993,
+        "to": null,
+        "ongoing": true
+      },
+      "genre_ids": [
+        "g_doom_metal",
+        "g_stoner_rock"
+      ],
+      "related_artist_ids": [
+        "a_black_sabbath",
+        "a_sleep",
+        "a_kyuss"
+      ],
+      "bio": "Dorset band known for extremely heavy, fuzz-drenched doom with horror and occult themes."
+    },
+    {
+      "id": "a_fu_manchu",
+      "name": "Fu Manchu",
+      "country": "United States",
+      "active_years": {
+        "from": 1985,
+        "to": null,
+        "ongoing": true
+      },
+      "genre_ids": [
+        "g_stoner_rock",
+        "g_desert_rock"
+      ],
+      "related_artist_ids": [
+        "a_kyuss",
+        "a_queens_of_the_stone_age",
+        "a_monster_magnet",
+        "a_clutch"
+      ],
+      "bio": "Southern California stoner rock band with a muscle-car-and-skate-culture groove."
+    },
+    {
+      "id": "a_monster_magnet",
+      "name": "Monster Magnet",
+      "country": "United States",
+      "active_years": {
+        "from": 1989,
+        "to": null,
+        "ongoing": true
+      },
+      "genre_ids": [
+        "g_stoner_rock",
+        "g_space_rock"
+      ],
+      "related_artist_ids": [
+        "a_hawkwind",
+        "a_fu_manchu",
+        "a_kyuss"
+      ],
+      "bio": "New Jersey band mixing space rock, stoner rock and swagger."
+    },
+    {
+      "id": "a_clutch",
+      "name": "Clutch",
+      "country": "United States",
+      "active_years": {
+        "from": 1991,
+        "to": null,
+        "ongoing": true
+      },
+      "genre_ids": [
+        "g_stoner_rock",
+        "g_hard_rock"
+      ],
+      "related_artist_ids": [
+        "a_fu_manchu",
+        "a_kyuss",
+        "a_queens_of_the_stone_age"
+      ],
+      "bio": "Maryland band playing groove-heavy hard rock with blues influence."
+    },
+    {
+      "id": "a_earthless",
+      "name": "Earthless",
+      "country": "United States",
+      "active_years": {
+        "from": 2001,
+        "to": null,
+        "ongoing": true
+      },
+      "genre_ids": [
+        "g_heavy_psych",
+        "g_space_rock"
+      ],
+      "related_artist_ids": [
+        "a_elder",
+        "a_hawkwind",
+        "a_kyuss",
+        "a_jimi_hendrix"
+      ],
+      "bio": "San Diego instrumental heavy psych trio specialising in long, improvisational guitar-led jams."
+    },
+    {
+      "id": "a_elder",
+      "name": "Elder",
+      "country": "United States",
+      "active_years": {
+        "from": 2006,
+        "to": null,
+        "ongoing": true
+      },
+      "genre_ids": [
+        "g_heavy_psych",
+        "g_stoner_rock"
+      ],
+      "related_artist_ids": [
+        "a_earthless",
+        "a_sleep",
+        "a_pink_floyd"
+      ],
+      "bio": "Boston band that evolved from doom into progressive, melodic heavy psych."
+    },
+    {
+      "id": "a_graveyard",
+      "name": "Graveyard",
+      "country": "Sweden",
+      "active_years": {
+        "from": 2006,
+        "to": null,
+        "ongoing": true
+      },
+      "genre_ids": [
+        "g_blues_rock",
+        "g_hard_rock"
+      ],
+      "related_artist_ids": [
+        "a_rival_sons",
+        "a_wolfmother",
+        "a_led_zeppelin",
+        "a_black_sabbath"
+      ],
+      "bio": "Gothenburg band playing bluesy, vintage-sounding hard rock."
+    },
+    {
+      "id": "a_wolfmother",
+      "name": "Wolfmother",
+      "country": "Australia",
+      "active_years": {
+        "from": 2000,
+        "to": null,
+        "ongoing": true
+      },
+      "genre_ids": [
+        "g_hard_rock",
+        "g_stoner_rock"
+      ],
+      "related_artist_ids": [
+        "a_led_zeppelin",
+        "a_black_sabbath",
+        "a_rival_sons",
+        "a_kyuss"
+      ],
+      "bio": "Australian trio channelling 70s riff rock with a modern punch."
+    },
+    {
+      "id": "a_all_them_witches",
+      "name": "All Them Witches",
+      "country": "United States",
+      "active_years": {
+        "from": 2012,
+        "to": null,
+        "ongoing": true
+      },
+      "genre_ids": [
+        "g_heavy_psych",
+        "g_blues_rock"
+      ],
+      "related_artist_ids": [
+        "a_graveyard",
+        "a_elder",
+        "a_kyuss",
+        "a_rival_sons"
+      ],
+      "bio": "Nashville band blending bluesy psych, stoner grooves and jammy atmosphere."
+    },
+    {
+      "id": "a_pond",
+      "name": "Pond",
+      "country": "Australia",
+      "active_years": {
+        "from": 2008,
+        "to": null,
+        "ongoing": true
+      },
+      "genre_ids": [
+        "g_neo_psychedelia",
+        "g_psychedelic_pop"
+      ],
+      "related_artist_ids": [
+        "a_tame_impala",
+        "a_king_gizzard",
+        "a_allah_las"
+      ],
+      "bio": "Perth psych-pop collective closely linked with Tame Impala."
+    },
+    {
+      "id": "a_allah_las",
+      "name": "Allah-Las",
+      "country": "United States",
+      "active_years": {
+        "from": 2008,
+        "to": null,
+        "ongoing": true
+      },
+      "genre_ids": [
+        "g_neo_psychedelia",
+        "g_garage_rock"
+      ],
+      "related_artist_ids": [
+        "a_pond",
+        "a_temples",
+        "a_tame_impala",
+        "a_khruangbin"
+      ],
+      "bio": "Los Angeles band with a sun-soaked, surf-tinged 60s garage and folk-rock sound."
+    },
+    {
+      "id": "a_king_gizzard",
+      "name": "King Gizzard & the Lizard Wizard",
+      "country": "Australia",
+      "active_years": {
+        "from": 2010,
+        "to": null,
+        "ongoing": true
+      },
+      "genre_ids": [
+        "g_neo_psychedelia",
+        "g_heavy_psych",
+        "g_garage_rock"
+      ],
+      "related_artist_ids": [
+        "a_pond",
+        "a_tame_impala",
+        "a_kyuss",
+        "a_allah_las"
+      ],
+      "bio": "Prolific Melbourne band that releases genre-hopping albums, from microtonal psych to thrash-inflected metal."
+    },
+    {
+      "id": "a_tame_impala",
+      "name": "Tame Impala",
+      "country": "Australia",
+      "active_years": {
+        "from": 2007,
+        "to": null,
+        "ongoing": true
+      },
+      "genre_ids": [
+        "g_neo_psychedelia",
+        "g_psychedelic_pop"
+      ],
+      "related_artist_ids": [
+        "a_pond",
+        "a_mgmt",
+        "a_unknown_mortal_orchestra",
+        "a_pink_floyd",
+        "a_temples"
+      ],
+      "bio": "Kevin Parker's project, taking 60s-style psychedelia into synth-heavy modern pop."
+    },
+    {
+      "id": "a_khruangbin",
+      "name": "Khruangbin",
+      "country": "United States",
+      "active_years": {
+        "from": 2009,
+        "to": null,
+        "ongoing": true
+      },
+      "genre_ids": [
+        "g_psychedelic_funk",
+        "g_neo_psychedelia"
+      ],
+      "related_artist_ids": [
+        "a_allah_las",
+        "a_unknown_mortal_orchestra",
+        "a_funkadelic",
+        "a_tame_impala"
+      ],
+      "bio": "Houston trio blending Thai funk, dub, soul and surf guitar into spacious, groove-first music."
+    },
+    {
+      "id": "a_unknown_mortal_orchestra",
+      "name": "Unknown Mortal Orchestra",
+      "country": "New Zealand",
+      "active_years": {
+        "from": 2010,
+        "to": null,
+        "ongoing": true
+      },
+      "genre_ids": [
+        "g_neo_psychedelia",
+        "g_psychedelic_funk"
+      ],
+      "related_artist_ids": [
+        "a_tame_impala",
+        "a_khruangbin",
+        "a_pond"
+      ],
+      "bio": "Ruban Nielson's project mixing lo-fi psych with funk and soul."
+    },
+    {
+      "id": "a_temples",
+      "name": "Temples",
+      "country": "United Kingdom",
+      "active_years": {
+        "from": 2012,
+        "to": null,
+        "ongoing": true
+      },
+      "genre_ids": [
+        "g_neo_psychedelia",
+        "g_psychedelic_pop"
+      ],
+      "related_artist_ids": [
+        "a_tame_impala",
+        "a_allah_las",
+        "a_pond"
+      ],
+      "bio": "Kettering band with jangly, 60s-style psych pop."
+    },
+    {
+      "id": "a_mgmt",
+      "name": "MGMT",
+      "country": "United States",
+      "active_years": {
+        "from": 2002,
+        "to": null,
+        "ongoing": true
+      },
+      "genre_ids": [
+        "g_psychedelic_pop",
+        "g_neo_psychedelia"
+      ],
+      "related_artist_ids": [
+        "a_tame_impala",
+        "a_pond",
+        "a_temples"
+      ],
+      "bio": "Brooklyn duo known for synth-driven psych-pop anthems."
+    },
+    {
+      "id": "a_jefferson_airplane",
+      "name": "Jefferson Airplane",
+      "country": "United States",
+      "active_years": {
+        "from": 1965,
+        "to": null,
+        "ongoing": true
+      },
+      "genre_ids": [
+        "g_psychedelic_rock"
+      ],
+      "related_artist_ids": [
+        "a_the_doors",
+        "a_jimi_hendrix",
+        "a_cream"
+      ],
+      "bio": "San Francisco psychedelic rock band of the Summer of Love era."
+    },
+    {
+      "id": "a_cream",
+      "name": "Cream",
+      "country": "United Kingdom",
+      "active_years": {
+        "from": 1966,
+        "to": 1968
+      },
+      "genre_ids": [
+        "g_blues_rock",
+        "g_psychedelic_rock"
+      ],
+      "related_artist_ids": [
+        "a_jimi_hendrix",
+        "a_led_zeppelin",
+        "a_jefferson_airplane"
+      ],
+      "bio": "British power trio fusing blues with psychedelic rock."
+    },
+    {
+      "id": "a_led_zeppelin",
+      "name": "Led Zeppelin",
+      "country": "United Kingdom",
+      "active_years": {
+        "from": 1968,
+        "to": 1980
+      },
+      "genre_ids": [
+        "g_hard_rock",
+        "g_blues_rock"
+      ],
+      "related_artist_ids": [
+        "a_black_sabbath",
+        "a_graveyard",
+        "a_wolfmother",
+        "a_rival_sons"
+      ],
+      "bio": "London band that helped define hard rock and heavy metal in the 1970s."
+    },
+    {
+      "id": "a_santana",
+      "name": "Santana",
+      "country": "United States",
+      "active_years": {
+        "from": 1966,
+        "to": null,
+        "ongoing": true
+      },
+      "genre_ids": [
+        "g_latin_rock",
+        "g_psychedelic_rock"
+      ],
+      "related_artist_ids": [
+        "a_jimi_hendrix",
+        "a_jefferson_airplane",
+        "a_khruangbin"
+      ],
+      "bio": "Carlos Santana's band, fusing rock, blues and Latin percussion."
+    },
+    {
+      "id": "a_thirteenth_floor_elevators",
+      "name": "The 13th Floor Elevators",
+      "country": "United States",
+      "active_years": {
+        "from": 1965,
+        "to": 1969
+      },
+      "genre_ids": [
+        "g_psychedelic_rock",
+        "g_garage_rock"
+      ],
+      "related_artist_ids": [
+        "a_the_doors",
+        "a_jefferson_airplane",
+        "a_allah_las"
+      ],
+      "bio": "Texas band often credited as one of the first to call their music psychedelic rock."
+    },
+    {
+      "id": "a_love",
+      "name": "Love",
+      "country": "United States",
+      "active_years": {
+        "from": 1965,
+        "to": null,
+        "ongoing": true
+      },
+      "genre_ids": [
+        "g_psychedelic_rock"
+      ],
+      "related_artist_ids": [
+        "a_the_doors",
+        "a_jefferson_airplane",
+        "a_allah_las"
+      ],
+      "bio": "Los Angeles band whose album Forever Changes is a landmark of orchestral psych-folk."
+    },
+    {
+      "id": "a_blue_cheer",
+      "name": "Blue Cheer",
+      "country": "United States",
+      "active_years": {
+        "from": 1967,
+        "to": null,
+        "ongoing": true
+      },
+      "genre_ids": [
+        "g_hard_rock",
+        "g_garage_rock"
+      ],
+      "related_artist_ids": [
+        "a_black_sabbath",
+        "a_jimi_hendrix",
+        "a_cream"
+      ],
+      "bio": "San Francisco trio often cited as an early proto-metal band."
+    },
+    {
+      "id": "a_eagles_of_death_metal",
+      "name": "Eagles of Death Metal",
+      "country": "United States",
+      "active_years": {
+        "from": 1998,
+        "to": null,
+        "ongoing": true
+      },
+      "genre_ids": [
+        "g_garage_rock",
+        "g_hard_rock"
+      ],
+      "related_artist_ids": [
+        "a_queens_of_the_stone_age",
+        "a_the_black_keys"
+      ],
+      "bio": "Josh Homme-connected band with a boogie-heavy garage rock sound."
+    },
+    {
+      "id": "a_the_black_keys",
+      "name": "The Black Keys",
+      "country": "United States",
+      "active_years": {
+        "from": 1999,
+        "to": null,
+        "ongoing": true
+      },
+      "genre_ids": [
+        "g_blues_rock",
+        "g_garage_rock"
+      ],
+      "related_artist_ids": [
+        "a_rival_sons",
+        "a_eagles_of_death_metal",
+        "a_queens_of_the_stone_age"
+      ],
+      "bio": "Akron duo making fuzzy, bluesy garage rock."
+    },
+    {
+      "id": "a_rival_sons",
+      "name": "Rival Sons",
+      "country": "United States",
+      "active_years": {
+        "from": 2009,
+        "to": null,
+        "ongoing": true
+      },
+      "genre_ids": [
+        "g_blues_rock",
+        "g_hard_rock"
+      ],
+      "related_artist_ids": [
+        "a_graveyard",
+        "a_led_zeppelin",
+        "a_the_black_keys",
+        "a_wolfmother"
+      ],
+      "bio": "California band playing 70s-style bluesy hard rock."
+    },
+    {
+      "id": "a_maneskin",
+      "name": "Måneskin",
+      "country": "Italy",
+      "active_years": {
+        "from": null,
+        "to": null
+      },
+      "genre_ids": [
+        "g_hard_rock",
+        "g_garage_rock"
+      ],
+      "related_artist_ids": [
+        "a_wolfmother",
+        "a_the_black_keys",
+        "a_eagles_of_death_metal"
+      ],
+      "bio": "Rome rock band and winners of Eurovision 2021."
+    },
+    {
+      "id": "a_curtis_mayfield",
+      "name": "Curtis Mayfield",
+      "country": "United States",
+      "active_years": {
+        "from": 1958,
+        "to": 1999
+      },
+      "genre_ids": [
+        "g_soul",
+        "g_funk"
+      ],
+      "related_artist_ids": [
+        "a_marvin_gaye",
+        "a_stevie_wonder",
+        "a_bill_withers"
+      ],
+      "bio": "Chicago soul and funk singer-songwriter, famed for socially conscious grooves."
+    },
+    {
+      "id": "a_marvin_gaye",
+      "name": "Marvin Gaye",
+      "country": "United States",
+      "active_years": {
+        "from": 1961,
+        "to": 1984
+      },
+      "genre_ids": [
+        "g_soul"
+      ],
+      "related_artist_ids": [
+        "a_stevie_wonder",
+        "a_curtis_mayfield",
+        "a_bill_withers"
+      ],
+      "bio": "Motown soul icon whose What's Going On redefined soul albums."
+    },
+    {
+      "id": "a_stevie_wonder",
+      "name": "Stevie Wonder",
+      "country": "United States",
+      "active_years": {
+        "from": 1961,
+        "to": null,
+        "ongoing": true
+      },
+      "genre_ids": [
+        "g_soul",
+        "g_funk"
+      ],
+      "related_artist_ids": [
+        "a_marvin_gaye",
+        "a_curtis_mayfield",
+        "a_earth_wind_and_fire"
+      ],
+      "bio": "Motown prodigy turned landmark 1970s songwriter and multi-instrumentalist."
+    },
+    {
+      "id": "a_bill_withers",
+      "name": "Bill Withers",
+      "country": "United States",
+      "active_years": {
+        "from": null,
+        "to": 1985
+      },
+      "genre_ids": [
+        "g_soul",
+        "g_funk"
+      ],
+      "related_artist_ids": [
+        "a_marvin_gaye",
+        "a_curtis_mayfield",
+        "a_stevie_wonder"
+      ],
+      "bio": "Soul singer-songwriter known for warm, understated classics."
+    },
+    {
+      "id": "a_funkadelic",
+      "name": "Funkadelic",
+      "country": "United States",
+      "active_years": {
+        "from": 1968,
+        "to": null,
+        "ongoing": true
+      },
+      "genre_ids": [
+        "g_psychedelic_funk",
+        "g_funk"
+      ],
+      "related_artist_ids": [
+        "a_parliament",
+        "a_jimi_hendrix"
+      ],
+      "bio": "George Clinton's psychedelic funk-rock collective."
+    },
+    {
+      "id": "a_parliament",
+      "name": "Parliament",
+      "country": "United States",
+      "active_years": {
+        "from": 1970,
+        "to": null,
+        "ongoing": true
+      },
+      "genre_ids": [
+        "g_funk"
+      ],
+      "related_artist_ids": [
+        "a_funkadelic",
+        "a_earth_wind_and_fire"
+      ],
+      "bio": "George Clinton's horn-driven funk band."
+    },
+    {
+      "id": "a_earth_wind_and_fire",
+      "name": "Earth, Wind & Fire",
+      "country": "United States",
+      "active_years": {
+        "from": 1969,
+        "to": null,
+        "ongoing": true
+      },
+      "genre_ids": [
+        "g_funk",
+        "g_soul"
+      ],
+      "related_artist_ids": [
+        "a_stevie_wonder",
+        "a_parliament"
+      ],
+      "bio": "Chicago band blending funk, soul, jazz and pop."
+    },
+    {
+      "id": "a_nina_simone",
+      "name": "Nina Simone",
+      "country": "United States",
+      "active_years": {
+        "from": 1954,
+        "to": 2003
+      },
+      "genre_ids": [
+        "g_jazz",
+        "g_soul"
+      ],
+      "related_artist_ids": [
+        "a_miles_davis",
+        "a_jeff_buckley",
+        "a_amy_winehouse"
+      ],
+      "bio": "Singer, pianist and civil rights voice spanning jazz, blues and soul."
+    },
+    {
+      "id": "a_sade",
+      "name": "Sade",
+      "country": "United Kingdom",
+      "active_years": {
+        "from": 1982,
+        "to": null,
+        "ongoing": true
+      },
+      "genre_ids": [
+        "g_soul",
+        "g_jazz"
+      ],
+      "related_artist_ids": [
+        "a_amy_winehouse",
+        "a_nina_simone"
+      ],
+      "bio": "Smooth, understated sophisti-pop and soul band fronted by Sade Adu."
+    },
+    {
+      "id": "a_amy_winehouse",
+      "name": "Amy Winehouse",
+      "country": "United Kingdom",
+      "active_years": {
+        "from": null,
+        "to": 2011
+      },
+      "genre_ids": [
+        "g_soul",
+        "g_jazz"
+      ],
+      "related_artist_ids": [
+        "a_sade",
+        "a_nina_simone"
+      ],
+      "bio": "London singer-songwriter fusing jazz, soul and girl-group pop."
+    },
+    {
+      "id": "a_jeff_buckley",
+      "name": "Jeff Buckley",
+      "country": "United States",
+      "active_years": {
+        "from": 1990,
+        "to": 1997
+      },
+      "genre_ids": [
+        "g_singer_songwriter"
+      ],
+      "related_artist_ids": [
+        "a_nina_simone",
+        "a_pink_floyd"
+      ],
+      "bio": "Singer-songwriter whose album Grace remains a cult classic."
+    },
+    {
+      "id": "a_miles_davis",
+      "name": "Miles Davis",
+      "country": "United States",
+      "active_years": {
+        "from": 1944,
+        "to": 1991
+      },
+      "genre_ids": [
+        "g_jazz"
+      ],
+      "related_artist_ids": [
+        "a_dave_brubeck",
+        "a_nina_simone",
+        "a_antonio_carlos_jobim"
+      ],
+      "bio": "Jazz trumpeter whose Kind of Blue is among the best-known jazz albums."
+    },
+    {
+      "id": "a_dave_brubeck",
+      "name": "Dave Brubeck",
+      "country": "United States",
+      "active_years": {
+        "from": 1951,
+        "to": 2012
+      },
+      "genre_ids": [
+        "g_jazz"
+      ],
+      "related_artist_ids": [
+        "a_miles_davis"
+      ],
+      "bio": "Jazz pianist and composer famed for odd-metre experiments."
+    },
+    {
+      "id": "a_antonio_carlos_jobim",
+      "name": "Antonio Carlos Jobim",
+      "country": "Brazil",
+      "active_years": {
+        "from": null,
+        "to": 1994
+      },
+      "genre_ids": [
+        "g_bossa_nova",
+        "g_jazz"
+      ],
+      "related_artist_ids": [
+        "a_jorge_ben",
+        "a_miles_davis",
+        "a_air"
+      ],
+      "bio": "Co-creator of bossa nova and composer of countless standards."
+    },
+    {
+      "id": "a_jorge_ben",
+      "name": "Jorge Ben",
+      "country": "Brazil",
+      "active_years": {
+        "from": 1963,
+        "to": null,
+        "ongoing": true
+      },
+      "genre_ids": [
+        "g_bossa_nova",
+        "g_soul"
+      ],
+      "related_artist_ids": [
+        "a_antonio_carlos_jobim",
+        "a_os_mutantes"
+      ],
+      "bio": "Brazilian singer-songwriter mixing samba, funk and rock."
+    },
+    {
+      "id": "a_os_mutantes",
+      "name": "Os Mutantes",
+      "country": "Brazil",
+      "active_years": {
+        "from": 1966,
+        "to": 1978
+      },
+      "genre_ids": [
+        "g_tropicalia",
+        "g_psychedelic_rock"
+      ],
+      "related_artist_ids": [
+        "a_jorge_ben",
+        "a_pond",
+        "a_tame_impala"
+      ],
+      "bio": "Sao Paulo band central to Brazil's Tropicalia psychedelic movement."
+    },
+    {
+      "id": "a_bob_marley",
+      "name": "Bob Marley & The Wailers",
+      "country": "Jamaica",
+      "active_years": {
+        "from": 1963,
+        "to": 1981
+      },
+      "genre_ids": [
+        "g_reggae"
+      ],
+      "related_artist_ids": [
+        "a_lucky_dube",
+        "a_jimi_hendrix"
+      ],
+      "bio": "The most famous reggae act, with universal, uplifting hits."
+    },
+    {
+      "id": "a_lucky_dube",
+      "name": "Lucky Dube",
+      "country": "South Africa",
+      "active_years": {
+        "from": null,
+        "to": 2007
+      },
+      "genre_ids": [
+        "g_reggae",
+        "g_afro_fusion"
+      ],
+      "related_artist_ids": [
+        "a_bob_marley",
+        "a_johnny_clegg"
+      ],
+      "bio": "South African reggae star with socially conscious songs."
+    },
+    {
+      "id": "a_air",
+      "name": "Air",
+      "country": "France",
+      "active_years": {
+        "from": 1995,
+        "to": null,
+        "ongoing": true
+      },
+      "genre_ids": [
+        "g_electronic",
+        "g_psychedelic_pop"
+      ],
+      "related_artist_ids": [
+        "a_daft_punk",
+        "a_phoenix",
+        "a_pink_floyd"
+      ],
+      "bio": "French duo known for dreamy, vintage-synth electronica."
+    },
+    {
+      "id": "a_daft_punk",
+      "name": "Daft Punk",
+      "country": "France",
+      "active_years": {
+        "from": 1993,
+        "to": 2021
+      },
+      "genre_ids": [
+        "g_electronic",
+        "g_funk"
+      ],
+      "related_artist_ids": [
+        "a_air",
+        "a_phoenix",
+        "a_earth_wind_and_fire"
+      ],
+      "bio": "French duo that took house, disco and funk to the world."
+    },
+    {
+      "id": "a_serge_gainsbourg",
+      "name": "Serge Gainsbourg",
+      "country": "France",
+      "active_years": {
+        "from": 1958,
+        "to": 1991
+      },
+      "genre_ids": [
+        "g_chanson",
+        "g_psychedelic_pop"
+      ],
+      "related_artist_ids": [
+        "a_air",
+        "a_francoise_hardy",
+        "a_pink_floyd"
+      ],
+      "bio": "French singer-songwriter whose 1971 album Histoire de Melody Nelson is a psych-tinged concept classic."
+    },
+    {
+      "id": "a_francoise_hardy",
+      "name": "Françoise Hardy",
+      "country": "France",
+      "active_years": {
+        "from": 1962,
+        "to": 2018
+      },
+      "genre_ids": [
+        "g_chanson"
+      ],
+      "related_artist_ids": [
+        "a_serge_gainsbourg",
+        "a_air"
+      ],
+      "bio": "Yé-yé pop icon with a gentle, melancholic voice."
+    },
+    {
+      "id": "a_phoenix",
+      "name": "Phoenix",
+      "country": "France",
+      "active_years": {
+        "from": 1999,
+        "to": null,
+        "ongoing": true
+      },
+      "genre_ids": [
+        "g_indie_rock"
+      ],
+      "related_artist_ids": [
+        "a_air",
+        "a_daft_punk",
+        "a_mgmt"
+      ],
+      "bio": "Versailles indie-pop band with polished, bright guitars."
+    },
+    {
+      "id": "a_ennio_morricone",
+      "name": "Ennio Morricone",
+      "country": "Italy",
+      "active_years": {
+        "from": null,
+        "to": 2020
+      },
+      "genre_ids": [
+        "g_film_score"
+      ],
+      "related_artist_ids": [
+        "a_pink_floyd",
+        "a_kyuss"
+      ],
+      "bio": "Composer behind iconic spaghetti-western and film scores."
+    },
+    {
+      "id": "a_paolo_conte",
+      "name": "Paolo Conte",
+      "country": "Italy",
+      "active_years": {
+        "from": null,
+        "to": null
+      },
+      "genre_ids": [
+        "g_canzone_italiana",
+        "g_jazz"
+      ],
+      "related_artist_ids": [
+        "a_lucio_battisti"
+      ],
+      "bio": "Italian singer-songwriter with a gravelly voice and jazz-tinged songs."
+    },
+    {
+      "id": "a_lucio_battisti",
+      "name": "Lucio Battisti",
+      "country": "Italy",
+      "active_years": {
+        "from": null,
+        "to": null
+      },
+      "genre_ids": [
+        "g_canzone_italiana"
+      ],
+      "related_artist_ids": [
+        "a_paolo_conte"
+      ],
+      "bio": "Hugely influential Italian pop singer-songwriter."
+    },
+    {
+      "id": "a_domenico_modugno",
+      "name": "Domenico Modugno",
+      "country": "Italy",
+      "active_years": {
+        "from": null,
+        "to": null
+      },
+      "genre_ids": [
+        "g_canzone_italiana"
+      ],
+      "related_artist_ids": [
+        "a_paolo_conte"
+      ],
+      "bio": "Italian singer-songwriter famous for Nel blu dipinto di blu."
+    },
+    {
+      "id": "a_mariza",
+      "name": "Mariza",
+      "country": "Portugal",
+      "active_years": {
+        "from": null,
+        "to": null
+      },
+      "genre_ids": [
+        "g_fado"
+      ],
+      "related_artist_ids": [
+        "a_os_mutantes"
+      ],
+      "bio": "Portuguese fado singer who brought the genre to international stages."
+    },
+    {
+      "id": "a_johnny_clegg",
+      "name": "Johnny Clegg",
+      "country": "South Africa",
+      "active_years": {
+        "from": 1969,
+        "to": 2019
+      },
+      "genre_ids": [
+        "g_afro_fusion"
+      ],
+      "related_artist_ids": [
+        "a_hugh_masekela",
+        "a_freshlyground",
+        "a_paul_simon",
+        "a_miriam_makeba"
+      ],
+      "bio": "Musician and anti-apartheid voice who blended Zulu music and Western rock with Juluka and Savuka."
+    },
+    {
+      "id": "a_hugh_masekela",
+      "name": "Hugh Masekela",
+      "country": "South Africa",
+      "active_years": {
+        "from": null,
+        "to": 2018
+      },
+      "genre_ids": [
+        "g_jazz",
+        "g_afro_fusion"
+      ],
+      "related_artist_ids": [
+        "a_miriam_makeba",
+        "a_johnny_clegg",
+        "a_freshlyground"
+      ],
+      "bio": "Trumpeter, composer and anti-apartheid activist, known worldwide for Grazing in the Grass."
+    },
+    {
+      "id": "a_freshlyground",
+      "name": "Freshlyground",
+      "country": "South Africa",
+      "active_years": {
+        "from": 2002,
+        "to": null,
+        "ongoing": true
+      },
+      "genre_ids": [
+        "g_afro_fusion",
+        "g_indie_rock"
+      ],
+      "related_artist_ids": [
+        "a_johnny_clegg",
+        "a_hugh_masekela",
+        "a_jeremy_loops"
+      ],
+      "bio": "Cape Town band blending Afro-pop, folk and township rhythms."
+    },
+    {
+      "id": "a_miriam_makeba",
+      "name": "Miriam Makeba",
+      "country": "South Africa",
+      "active_years": {
+        "from": null,
+        "to": 2008
+      },
+      "genre_ids": [
+        "g_afro_fusion",
+        "g_jazz"
+      ],
+      "related_artist_ids": [
+        "a_hugh_masekela",
+        "a_johnny_clegg"
+      ],
+      "bio": "Known as Mama Africa, a global ambassador for South African music."
+    },
+    {
+      "id": "a_paul_simon",
+      "name": "Paul Simon",
+      "country": "United States",
+      "active_years": {
+        "from": null,
+        "to": null
+      },
+      "genre_ids": [
+        "g_afro_fusion",
+        "g_singer_songwriter"
+      ],
+      "related_artist_ids": [
+        "a_johnny_clegg",
+        "a_hugh_masekela"
+      ],
+      "bio": "Singer-songwriter whose Graceland album was recorded with South African musicians."
+    },
+    {
+      "id": "a_jeremy_loops",
+      "name": "Jeremy Loops",
+      "country": "South Africa",
+      "active_years": {
+        "from": null,
+        "to": null
+      },
+      "genre_ids": [
+        "g_afro_fusion",
+        "g_indie_rock"
+      ],
+      "related_artist_ids": [
+        "a_freshlyground",
+        "a_johnny_clegg"
+      ],
+      "bio": "Cape Town singer and loop-pedal live performer."
+    },
+    {
+      "id": "a_bongeziwe_mabandla",
+      "name": "Bongeziwe Mabandla",
+      "country": "South Africa",
+      "active_years": {
+        "from": null,
+        "to": null
+      },
+      "genre_ids": [
+        "g_afro_fusion",
+        "g_singer_songwriter"
+      ],
+      "related_artist_ids": [
+        "a_freshlyground",
+        "a_hugh_masekela",
+        "a_johnny_clegg"
+      ],
+      "bio": "Xhosa-language singer-songwriter from the Eastern Cape blending folk and soul."
+    },
+    {
+      "id": "a_mdou_moctar",
+      "name": "Mdou Moctar",
+      "country": "Niger",
+      "active_years": {
+        "from": null,
+        "to": null
+      },
+      "genre_ids": [
+        "g_desert_blues",
+        "g_heavy_psych"
+      ],
+      "related_artist_ids": [
+        "a_earthless",
+        "a_jimi_hendrix",
+        "a_khruangbin"
+      ],
+      "bio": "Tuareg guitarist whose scorching guitar work blends desert blues and psychedelic rock."
+    }
+  ]
+}

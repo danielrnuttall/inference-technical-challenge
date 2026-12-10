@@ -1,0 +1,437 @@
+{
+  "name": "Music RAG - 1. Ingest knowledge base (Qdrant)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 1. Ingestion\n1. Set `kb_base_url` in **Config** (public URL of your `knowledge_base/` folder, e.g. GitHub raw URL, ending with `/`).\n2. **Fetch** the 4 JSON files.\n3. **Build cards**: one text card per song/artist/genre/occasion, joined across files, with traceability metadata (doc_type, source_file, record_id, ids).\n4. **Embed** (OpenAI text-embedding-3-small) and **insert** into the vector store.\n\nRe-running is safe: *Reset collection* deletes the Qdrant collection first (needs `qdrant_url` in Config).",
+        "height": 230,
+        "width": 520,
+        "color": 4
+      },
+      "id": "614310b4-3457-5fbb-87f9-9ca5441e15d0",
+      "name": "Note - what this does",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -80
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "7e1a12e0-35a5-51c9-8670-947519498ba5",
+      "name": "Run ingestion",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "81d49054-0aa9-5f14-a32c-5bf3048601a5",
+              "name": "kb_base_url",
+              "value": "https://raw.githubusercontent.com/YOUR_GITHUB_USER/music-rag-kit/main/knowledge_base/",
+              "type": "string"
+            },
+            {
+              "id": "a4016141-a3be-5c6f-855b-c2785fd3a980",
+              "name": "qdrant_url",
+              "value": "https://YOUR-CLUSTER-ID.REGION.cloud.qdrant.io:6333",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "5a31fe9e-cfb3-5f0e-b0b3-ba3860ad355f",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "DELETE",
+        "url": "={{ $('Config').first().json.qdrant_url.replace(/\\/$/, '') }}/collections/music_rag",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "qdrantApi",
+        "options": {}
+      },
+      "id": "9c2df6a7-664c-519b-844a-9735292959e4",
+      "name": "Reset collection (optional)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        200
+      ],
+      "credentials": {
+        "qdrantApi": {
+          "id": "REPLACE_ME",
+          "name": "Qdrant account (REPLACE_ME)"
+        }
+      },
+      "continueOnFail": true,
+      "notes": "Deletes the collection so re-ingestion never creates duplicates. Safe if the collection does not exist yet."
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Config').first().json.kb_base_url + 'artists.json' }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "3682a66e-9d83-5beb-8f0f-4b3a2cbab3b4",
+      "name": "Fetch artists.json",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Config').first().json.kb_base_url + 'songs.json' }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "5ad772a9-5501-5ff2-88d3-80592a09efe9",
+      "name": "Fetch songs.json",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Config').first().json.kb_base_url + 'genres.json' }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "e944db96-518a-54dc-9dd1-ec2cafa8367c",
+      "name": "Fetch genres.json",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Config').first().json.kb_base_url + 'occasions.json' }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "0cc59b6c-828f-5f3c-890c-8305940d18a2",
+      "name": "Fetch occasions.json",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// n8n Code node: \"Build cards\" (mode: Run Once for All Items)\n// Joins artists/songs/genres/occasions into one text \"card\" per record.\n// MUST stay in sync with scripts/build_chunks.py  (run: python3 scripts/build_chunks.py --check-js)\n\nconst kb = {\n  artists: $('Fetch artists.json').first().json.artists,\n  songs: $('Fetch songs.json').first().json.songs,\n  genres: $('Fetch genres.json').first().json.genres,\n  occasions: $('Fetch occasions.json').first().json.occasions,\n};\nconst MAX_CARD_CHARS = 3000; // keep below the Text Splitter chunk size (3000) so a card is never split\n\nconst A = Object.fromEntries(kb.artists.map(a => [a.id, a]));\nconst G = Object.fromEntries(kb.genres.map(g => [g.id, g]));\nconst O = Object.fromEntries(kb.occasions.map(o => [o.id, o]));\nconst join = (xs) => xs.join(', ');\n\n// --- referential integrity: fail loudly rather than ingest broken citations\nconst errs = [];\nfor (const s of kb.songs) {\n  if (!A[s.artist_id]) errs.push(`${s.id}: unknown artist ${s.artist_id}`);\n  for (const g of s.genre_ids) if (!G[g]) errs.push(`${s.id}: unknown genre ${g}`);\n  for (const o of s.suitable_occasion_ids) if (!O[o]) errs.push(`${s.id}: unknown occasion ${o}`);\n}\nfor (const a of kb.artists) for (const r of a.related_artist_ids) if (!A[r]) errs.push(`${a.id}: unknown related artist ${r}`);\nif (errs.length) throw new Error('KB validation failed: ' + errs.join(' | '));\n\nfunction ancestors(gid) {\n  const out = []; let p = G[gid].parent_genre_id;\n  while (p) { out.push(G[p].name); p = G[p].parent_genre_id; }\n  return out;\n}\n\nconst chunks = [];\n// ---- songs\nfor (const s of kb.songs) {\n  const a = A[s.artist_id];\n  const gnames = s.genre_ids.map(g => G[g].name);\n  const parents = [];\n  for (const g of s.genre_ids) for (const n of ancestors(g)) if (!parents.includes(n) && !gnames.includes(n)) parents.push(n);\n  const lines = [];\n  const credit = s.credited_as || a.name;\n  lines.push(`SONG: ${s.title} by ${credit}`);\n  lines.push(`Artist: ${a.name} (${a.country}).`);\n  if (s.album) lines.push(`Album: ${s.album}` + (s.year ? ` (${s.year}).` : '.'));\n  else if (s.year) lines.push(`Released: ${s.year}.`);\n  if (s.language) lines.push(`Language: ${s.language}.`);\n  lines.push(`Genres: ${join(gnames)}.` + (parents.length ? ` (Broader: ${join(parents)}.)` : ''));\n  lines.push(`Moods: ${join(s.moods)}.`);\n  lines.push(`Curated ratings (1-10, subjective): energy ${s.energy}, danceability ${s.danceability}, tempo feel ${s.tempo_feel}.`);\n  lines.push(`Suitable for: ${join(s.suitable_occasion_ids.map(o => O[o].occasion))}.`);\n  const rel = a.related_artist_ids.map(r => A[r].name).slice(0, 4);\n  if (rel.length) lines.push(`Similar artists: ${join(rel)}.`);\n  lines.push('Explicit lyrics: ' + (s.explicit === true ? 'yes' : s.explicit === false ? 'no' : 'unknown') + '.');\n  lines.push(`About the artist: ${a.bio}`);\n  if (s.notes) lines.push(`Note: ${s.notes}`);\n  lines.push(`[song_id=${s.id} artist_id=${a.id} source=songs.json]`);\n  const record = Object.assign({}, s, { artist_name: a.name, artist_country: a.country });\n  chunks.push({ id: s.id, text: lines.join('\\n'), metadata: {\n    doc_type: 'song', source_file: 'songs.json', record_id: s.id, song_id: s.id, artist_id: a.id, occasion_id: '',\n    title: s.title, artist_name: a.name, energy: s.energy, record } });\n}\n// ---- artists\nconst byArtist = {};\nfor (const s of kb.songs) (byArtist[s.artist_id] = byArtist[s.artist_id] || []).push(s);\nfor (const a of kb.artists) {\n  const ay = a.active_years || {};\n  const span = (ay.from && ay.to) ? `${ay.from}-${ay.to}` : ay.from ? `${ay.from}-present` : 'unknown';\n  const tr = (byArtist[a.id] || []).map(s => `${s.title} [${s.id}]`);\n  const lines = [\n    `ARTIST: ${a.name} (${a.country}), active ${span}.`,\n    `Genres: ${join(a.genre_ids.map(g => G[g].name))}.`,\n    `Related artists: ${join(a.related_artist_ids.map(r => A[r].name)) || 'none listed'}.`,\n    `Bio: ${a.bio}`,\n    'Tracks in this knowledge base: ' + (join(tr) || 'none') + '.',\n    `[artist_id=${a.id} source=artists.json]`];\n  chunks.push({ id: a.id, text: lines.join('\\n'), metadata: {\n    doc_type: 'artist', source_file: 'artists.json', record_id: a.id, song_id: '', artist_id: a.id, occasion_id: '',\n    title: '', artist_name: a.name, energy: 0, record: a } });\n}\n// ---- genres\nfor (const g of kb.genres) {\n  const tr = kb.songs.filter(s => s.genre_ids.includes(g.id));\n  const parent = g.parent_genre_id ? G[g.parent_genre_id].name : 'none (top level)';\n  const lines = [\n    `GENRE: ${g.name}. Parent genre: ${parent}.`,\n    `Description: ${g.description}`,\n    `Typical moods: ${join(g.typical_moods)}. Typical energy range: ${g.energy_range.min}-${g.energy_range.max} (curated).`,\n    `Example tracks in this knowledge base (${tr.length} total): ` + (join(tr.slice(0, 6).map(s => `${s.title} [${s.id}]`)) || 'none') + '.',\n    `[genre_id=${g.id} source=genres.json]`];\n  chunks.push({ id: g.id, text: lines.join('\\n'), metadata: {\n    doc_type: 'genre', source_file: 'genres.json', record_id: g.id, song_id: '', artist_id: '', occasion_id: '',\n    title: g.name, artist_name: '', energy: 0, record: g } });\n}\n// ---- occasions (playlist rules)\nfor (const o of kb.occasions) {\n  const el = o.ideal_length;\n  const lines = [\n    `OCCASION RULE: ${o.occasion}.`,\n    `Also known as: ${join(o.aliases)}.`,\n    `Description: ${o.description}`,\n    `Target moods: ${join(o.target_moods)}. Avoid moods: ${join(o.excluded_moods) || 'none'}.`,\n    `Energy range ${o.energy_range.min}-${o.energy_range.max}; target energy curve: ${o.energy_curve.join('-')}; minimum danceability ${o.min_danceability}.`,\n    `Preferred genres: ${join(o.preferred_genre_ids.map(g => G[g].name))}.`,\n    `Excluded genres: ${join(o.excluded_genre_ids.map(g => G[g].name)) || 'none'}.`,\n    `Ideal length: ${el.min_tracks}-${el.max_tracks} tracks (about ${el.approx_minutes_assuming_4min_tracks[0]}-${el.approx_minutes_assuming_4min_tracks[1]} minutes); max ${o.max_tracks_per_artist} tracks per artist.`,\n    'Sequencing rules: ' + o.sequencing_rules.join(' '),\n    `[occasion_id=${o.id} source=occasions.json]`];\n  chunks.push({ id: o.id, text: lines.join('\\n'), metadata: {\n    doc_type: 'occasion', source_file: 'occasions.json', record_id: o.id, song_id: '', artist_id: '', occasion_id: o.id,\n    title: o.occasion, artist_name: '', energy: 0, record: o } });\n}\nfor (const c of chunks) if (c.text.length > MAX_CARD_CHARS) throw new Error(`card ${c.id} too long (${c.text.length})`);\n\n// n8n: one output item per chunk -> Default Data Loader (text = {{ $json.text }}) -> Vector Store\nreturn chunks.map(c => ({ json: c }));\n"
+      },
+      "id": "e228a6c6-a5e5-5005-8855-a70a23a7a2fb",
+      "name": "Build cards",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1540,
+        200
+      ],
+      "notes": "Joins songs + artists + genres + occasions into one text card per record. Mirrors scripts/build_chunks.py."
+    },
+    {
+      "parameters": {
+        "model": "text-embedding-3-small",
+        "options": {}
+      },
+      "id": "a0da51a8-06fa-56d9-9eda-da89530edbe1",
+      "name": "Embeddings OpenAI",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        1740,
+        520
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "REPLACE_ME",
+          "name": "OpenAI account (REPLACE_ME)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "qdrantCollection": {
+          "__rl": true,
+          "value": "music_rag",
+          "mode": "id"
+        }
+      },
+      "id": "62eacf07-78b1-5767-9e43-e643f3d9b5ee",
+      "name": "Insert into vector store",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+      "typeVersion": 1.3,
+      "position": [
+        1780,
+        200
+      ],
+      "credentials": {
+        "qdrantApi": {
+          "id": "REPLACE_ME",
+          "name": "Qdrant account (REPLACE_ME)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "dataType": "json",
+        "jsonMode": "expressionData",
+        "jsonData": "={{ $json.text }}",
+        "textSplittingMode": "custom",
+        "options": {
+          "metadata": {
+            "metadataValues": [
+              {
+                "name": "doc_type",
+                "value": "={{ $json.metadata.doc_type }}"
+              },
+              {
+                "name": "source_file",
+                "value": "={{ $json.metadata.source_file }}"
+              },
+              {
+                "name": "record_id",
+                "value": "={{ $json.metadata.record_id }}"
+              },
+              {
+                "name": "song_id",
+                "value": "={{ $json.metadata.song_id }}"
+              },
+              {
+                "name": "artist_id",
+                "value": "={{ $json.metadata.artist_id }}"
+              },
+              {
+                "name": "occasion_id",
+                "value": "={{ $json.metadata.occasion_id }}"
+              },
+              {
+                "name": "title",
+                "value": "={{ $json.metadata.title }}"
+              },
+              {
+                "name": "artist_name",
+                "value": "={{ $json.metadata.artist_name }}"
+              },
+              {
+                "name": "energy",
+                "value": "={{ $json.metadata.energy }}"
+              },
+              {
+                "name": "record",
+                "value": "={{ JSON.stringify($json.metadata.record) }}"
+              }
+            ]
+          }
+        }
+      },
+      "id": "f121cae4-e82a-5246-bd12-82653681a0ea",
+      "name": "Default Data Loader",
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        2000,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "chunkSize": 3000,
+        "chunkOverlap": 0,
+        "options": {}
+      },
+      "id": "1890f8f5-2b25-575b-8a07-73654038c5b8",
+      "name": "Text Splitter (card = chunk)",
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [
+        2000,
+        620
+      ],
+      "notes": "chunkSize is deliberately larger than any card, so each card stays ONE chunk (we chunk by record, not by character count)."
+    }
+  ],
+  "connections": {
+    "Run ingestion": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Reset collection (optional)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reset collection (optional)": {
+      "main": [
+        [
+          {
+            "node": "Fetch artists.json",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch artists.json": {
+      "main": [
+        [
+          {
+            "node": "Fetch songs.json",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch songs.json": {
+      "main": [
+        [
+          {
+            "node": "Fetch genres.json",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch genres.json": {
+      "main": [
+        [
+          {
+            "node": "Fetch occasions.json",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch occasions.json": {
+      "main": [
+        [
+          {
+            "node": "Build cards",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Insert into vector store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build cards": {
+      "main": [
+        [
+          {
+            "node": "Insert into vector store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text Splitter (card = chunk)": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Default Data Loader",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Insert into vector store",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "d5ffc1fa-4d3b-52fc-8362-1a40f4a8b158",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "id": "9886177406d351",
+  "tags": []
+}

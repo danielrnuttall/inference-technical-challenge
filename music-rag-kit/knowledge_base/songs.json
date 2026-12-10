@@ -1,0 +1,3465 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "last_updated": "2026-12-10",
+    "license_note": "Facts (artist/title/album/year) compiled from public knowledge and spot-checked against MusicBrainz; ratings are subjective.",
+    "name": "songs",
+    "source": "Hand-curated by project author; album/year cross-checked against MusicBrainz",
+    "id_prefix": "s_",
+    "curated_ratings": "Ratings (energy, danceability, tempo_feel, moods, suitable_occasion_ids) are SUBJECTIVE curated ratings on a 1-10 scale assigned by the project author, not objective audio analysis.",
+    "rating_scale": {
+      "energy": "1 = very calm, 10 = maximum intensity",
+      "danceability": "1 = hard to dance to, 10 = very danceable",
+      "tempo_feel": "1 = glacial, 10 = frantic (perceived pace, NOT BPM)"
+    },
+    "mood_vocabulary": [
+      "cinematic",
+      "confident",
+      "cool",
+      "defiant",
+      "dreamy",
+      "driving",
+      "energetic",
+      "epic",
+      "euphoric",
+      "frantic",
+      "gritty",
+      "groovy",
+      "heavy",
+      "hypnotic",
+      "joyful",
+      "laid_back",
+      "melancholic",
+      "mellow",
+      "moody",
+      "nostalgic",
+      "playful",
+      "romantic",
+      "sensual",
+      "smooth",
+      "soulful",
+      "spacey",
+      "trippy",
+      "uplifting",
+      "warm"
+    ],
+    "explicit_note": "explicit: true = known explicit/drug-referencing lyrics; false = believed clean; null = unknown. Verify on a streaming service before relying on it.",
+    "duration_note": "Track durations intentionally omitted (not reliably known); playlist length is estimated as tracks x ~4 minutes.",
+    "omitted_fields_note": "album/year are omitted for a few tracks where the original release was not confidently known.",
+    "record_count": 131
+  },
+  "songs": [
+    {
+      "id": "s_001",
+      "title": "Paranoid",
+      "artist_id": "a_black_sabbath",
+      "album": "Paranoid",
+      "year": 1970,
+      "language": "en",
+      "genre_ids": [
+        "g_hard_rock",
+        "g_heavy_metal"
+      ],
+      "moods": [
+        "driving",
+        "defiant",
+        "gritty"
+      ],
+      "energy": 9,
+      "danceability": 6,
+      "tempo_feel": 9,
+      "suitable_occasion_ids": [
+        "o_pre_gig_warmup",
+        "o_house_party",
+        "o_road_trip",
+        "o_workout"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_002",
+      "title": "Iron Man",
+      "artist_id": "a_black_sabbath",
+      "album": "Paranoid",
+      "year": 1970,
+      "language": "en",
+      "genre_ids": [
+        "g_doom_metal",
+        "g_heavy_metal"
+      ],
+      "moods": [
+        "heavy",
+        "epic",
+        "gritty"
+      ],
+      "energy": 8,
+      "danceability": 4,
+      "tempo_feel": 4,
+      "suitable_occasion_ids": [
+        "o_pre_gig_warmup",
+        "o_road_trip",
+        "o_workout"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_003",
+      "title": "War Pigs",
+      "artist_id": "a_black_sabbath",
+      "album": "Paranoid",
+      "year": 1970,
+      "language": "en",
+      "genre_ids": [
+        "g_doom_metal",
+        "g_heavy_metal"
+      ],
+      "moods": [
+        "heavy",
+        "defiant",
+        "epic"
+      ],
+      "energy": 8,
+      "danceability": 3,
+      "tempo_feel": 5,
+      "suitable_occasion_ids": [
+        "o_pre_gig_warmup",
+        "o_road_trip"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_004",
+      "title": "Planet Caravan",
+      "artist_id": "a_black_sabbath",
+      "album": "Paranoid",
+      "year": 1970,
+      "language": "en",
+      "genre_ids": [
+        "g_psychedelic_rock"
+      ],
+      "moods": [
+        "dreamy",
+        "spacey",
+        "mellow"
+      ],
+      "energy": 2,
+      "danceability": 2,
+      "tempo_feel": 2,
+      "suitable_occasion_ids": [
+        "o_chill_sunday",
+        "o_deep_focus",
+        "o_late_night_drive",
+        "o_rainy_day",
+        "o_sundowners"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_005",
+      "title": "Sweet Leaf",
+      "artist_id": "a_black_sabbath",
+      "album": "Master of Reality",
+      "year": 1971,
+      "language": "en",
+      "genre_ids": [
+        "g_stoner_rock",
+        "g_doom_metal"
+      ],
+      "moods": [
+        "heavy",
+        "groovy",
+        "gritty"
+      ],
+      "energy": 8,
+      "danceability": 4,
+      "tempo_feel": 4,
+      "suitable_occasion_ids": [
+        "o_braai",
+        "o_pre_gig_warmup",
+        "o_road_trip"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_006",
+      "title": "Echoes",
+      "artist_id": "a_pink_floyd",
+      "album": "Meddle",
+      "year": 1971,
+      "language": "en",
+      "genre_ids": [
+        "g_space_rock",
+        "g_psychedelic_rock"
+      ],
+      "moods": [
+        "hypnotic",
+        "dreamy",
+        "epic"
+      ],
+      "energy": 4,
+      "danceability": 1,
+      "tempo_feel": 3,
+      "suitable_occasion_ids": [
+        "o_deep_focus",
+        "o_late_night_drive",
+        "o_rainy_day",
+        "o_chill_sunday"
+      ],
+      "explicit": false,
+      "notes": "Side-long epic (around 23 minutes) - use sparingly in short playlists."
+    },
+    {
+      "id": "s_007",
+      "title": "Comfortably Numb",
+      "artist_id": "a_pink_floyd",
+      "album": "The Wall",
+      "year": 1979,
+      "language": "en",
+      "genre_ids": [
+        "g_psychedelic_rock"
+      ],
+      "moods": [
+        "melancholic",
+        "epic",
+        "dreamy"
+      ],
+      "energy": 5,
+      "danceability": 2,
+      "tempo_feel": 3,
+      "suitable_occasion_ids": [
+        "o_late_night_drive",
+        "o_road_trip",
+        "o_rainy_day"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_008",
+      "title": "Breathe (In the Air)",
+      "artist_id": "a_pink_floyd",
+      "album": "The Dark Side of the Moon",
+      "year": 1973,
+      "language": "en",
+      "genre_ids": [
+        "g_psychedelic_rock",
+        "g_space_rock"
+      ],
+      "moods": [
+        "dreamy",
+        "mellow",
+        "laid_back"
+      ],
+      "energy": 3,
+      "danceability": 2,
+      "tempo_feel": 3,
+      "suitable_occasion_ids": [
+        "o_chill_sunday",
+        "o_deep_focus",
+        "o_sundowners",
+        "o_rainy_day"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_009",
+      "title": "Wish You Were Here",
+      "artist_id": "a_pink_floyd",
+      "album": "Wish You Were Here",
+      "year": 1975,
+      "language": "en",
+      "genre_ids": [
+        "g_psychedelic_rock"
+      ],
+      "moods": [
+        "melancholic",
+        "warm",
+        "nostalgic"
+      ],
+      "energy": 3,
+      "danceability": 2,
+      "tempo_feel": 3,
+      "suitable_occasion_ids": [
+        "o_chill_sunday",
+        "o_sundowners",
+        "o_rainy_day",
+        "o_braai"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_010",
+      "title": "Shine On You Crazy Diamond",
+      "artist_id": "a_pink_floyd",
+      "album": "Wish You Were Here",
+      "year": 1975,
+      "language": "en",
+      "genre_ids": [
+        "g_space_rock",
+        "g_psychedelic_rock"
+      ],
+      "moods": [
+        "dreamy",
+        "epic",
+        "hypnotic"
+      ],
+      "energy": 4,
+      "danceability": 1,
+      "tempo_feel": 2,
+      "suitable_occasion_ids": [
+        "o_deep_focus",
+        "o_chill_sunday",
+        "o_late_night_drive"
+      ],
+      "explicit": false,
+      "notes": "Long multi-part suite - use sparingly in short playlists."
+    },
+    {
+      "id": "s_011",
+      "title": "Little Wing",
+      "artist_id": "a_jimi_hendrix",
+      "credited_as": "The Jimi Hendrix Experience",
+      "album": "Axis: Bold as Love",
+      "year": 1967,
+      "language": "en",
+      "genre_ids": [
+        "g_psychedelic_rock",
+        "g_blues_rock"
+      ],
+      "moods": [
+        "dreamy",
+        "warm",
+        "soulful"
+      ],
+      "energy": 3,
+      "danceability": 2,
+      "tempo_feel": 2,
+      "suitable_occasion_ids": [
+        "o_romantic_dinner",
+        "o_chill_sunday",
+        "o_sundowners",
+        "o_rainy_day"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_012",
+      "title": "Foxy Lady",
+      "artist_id": "a_jimi_hendrix",
+      "credited_as": "The Jimi Hendrix Experience",
+      "album": "Are You Experienced",
+      "year": 1967,
+      "language": "en",
+      "genre_ids": [
+        "g_psychedelic_rock",
+        "g_blues_rock"
+      ],
+      "moods": [
+        "gritty",
+        "sensual",
+        "driving"
+      ],
+      "energy": 8,
+      "danceability": 6,
+      "tempo_feel": 6,
+      "suitable_occasion_ids": [
+        "o_house_party",
+        "o_pre_gig_warmup",
+        "o_road_trip",
+        "o_braai"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_013",
+      "title": "Voodoo Child (Slight Return)",
+      "artist_id": "a_jimi_hendrix",
+      "credited_as": "The Jimi Hendrix Experience",
+      "album": "Electric Ladyland",
+      "year": 1968,
+      "language": "en",
+      "genre_ids": [
+        "g_psychedelic_rock",
+        "g_blues_rock"
+      ],
+      "moods": [
+        "driving",
+        "gritty",
+        "epic"
+      ],
+      "energy": 9,
+      "danceability": 5,
+      "tempo_feel": 6,
+      "suitable_occasion_ids": [
+        "o_pre_gig_warmup",
+        "o_road_trip",
+        "o_workout",
+        "o_house_party"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_014",
+      "title": "All Along the Watchtower",
+      "artist_id": "a_jimi_hendrix",
+      "credited_as": "The Jimi Hendrix Experience",
+      "album": "Electric Ladyland",
+      "year": 1968,
+      "language": "en",
+      "genre_ids": [
+        "g_psychedelic_rock",
+        "g_blues_rock"
+      ],
+      "moods": [
+        "driving",
+        "epic",
+        "gritty"
+      ],
+      "energy": 7,
+      "danceability": 5,
+      "tempo_feel": 6,
+      "suitable_occasion_ids": [
+        "o_road_trip",
+        "o_braai",
+        "o_house_party"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_015",
+      "title": "Riders on the Storm",
+      "artist_id": "a_the_doors",
+      "album": "L.A. Woman",
+      "year": 1971,
+      "language": "en",
+      "genre_ids": [
+        "g_psychedelic_rock"
+      ],
+      "moods": [
+        "dreamy",
+        "moody",
+        "mellow"
+      ],
+      "energy": 3,
+      "danceability": 3,
+      "tempo_feel": 3,
+      "suitable_occasion_ids": [
+        "o_late_night_drive",
+        "o_rainy_day",
+        "o_road_trip"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_016",
+      "title": "Light My Fire",
+      "artist_id": "a_the_doors",
+      "album": "The Doors",
+      "year": 1967,
+      "language": "en",
+      "genre_ids": [
+        "g_psychedelic_rock"
+      ],
+      "moods": [
+        "groovy",
+        "driving"
+      ],
+      "energy": 6,
+      "danceability": 5,
+      "tempo_feel": 5,
+      "suitable_occasion_ids": [
+        "o_braai",
+        "o_house_party",
+        "o_road_trip"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_017",
+      "title": "Roadhouse Blues",
+      "artist_id": "a_the_doors",
+      "album": "Morrison Hotel",
+      "year": 1970,
+      "language": "en",
+      "genre_ids": [
+        "g_blues_rock",
+        "g_psychedelic_rock"
+      ],
+      "moods": [
+        "gritty",
+        "driving",
+        "groovy"
+      ],
+      "energy": 8,
+      "danceability": 6,
+      "tempo_feel": 6,
+      "suitable_occasion_ids": [
+        "o_braai",
+        "o_road_trip",
+        "o_house_party",
+        "o_pre_gig_warmup"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_018",
+      "title": "Master of the Universe",
+      "artist_id": "a_hawkwind",
+      "album": "In Search of Space",
+      "year": 1971,
+      "language": "en",
+      "genre_ids": [
+        "g_space_rock"
+      ],
+      "moods": [
+        "driving",
+        "hypnotic",
+        "heavy"
+      ],
+      "energy": 8,
+      "danceability": 3,
+      "tempo_feel": 6,
+      "suitable_occasion_ids": [
+        "o_pre_gig_warmup",
+        "o_road_trip"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_019",
+      "title": "Green Machine",
+      "artist_id": "a_kyuss",
+      "album": "Blues for the Red Sun",
+      "year": 1992,
+      "language": "en",
+      "genre_ids": [
+        "g_desert_rock",
+        "g_stoner_rock"
+      ],
+      "moods": [
+        "heavy",
+        "driving",
+        "gritty"
+      ],
+      "energy": 9,
+      "danceability": 5,
+      "tempo_feel": 7,
+      "suitable_occasion_ids": [
+        "o_road_trip",
+        "o_pre_gig_warmup",
+        "o_workout"
+      ],
+      "explicit": null
+    },
+    {
+      "id": "s_020",
+      "title": "Freedom Run",
+      "artist_id": "a_kyuss",
+      "album": "Blues for the Red Sun",
+      "year": 1992,
+      "language": "en",
+      "genre_ids": [
+        "g_desert_rock",
+        "g_stoner_rock"
+      ],
+      "moods": [
+        "laid_back",
+        "hypnotic",
+        "dreamy"
+      ],
+      "energy": 4,
+      "danceability": 3,
+      "tempo_feel": 3,
+      "suitable_occasion_ids": [
+        "o_late_night_drive",
+        "o_chill_sunday",
+        "o_road_trip"
+      ],
+      "explicit": null
+    },
+    {
+      "id": "s_021",
+      "title": "Gardenia",
+      "artist_id": "a_kyuss",
+      "album": "Welcome to Sky Valley",
+      "year": 1994,
+      "language": "en",
+      "genre_ids": [
+        "g_desert_rock",
+        "g_stoner_rock"
+      ],
+      "moods": [
+        "groovy",
+        "heavy",
+        "driving"
+      ],
+      "energy": 8,
+      "danceability": 5,
+      "tempo_feel": 6,
+      "suitable_occasion_ids": [
+        "o_road_trip",
+        "o_braai",
+        "o_pre_gig_warmup",
+        "o_house_party"
+      ],
+      "explicit": null
+    },
+    {
+      "id": "s_022",
+      "title": "Space Cadet",
+      "artist_id": "a_kyuss",
+      "album": "Welcome to Sky Valley",
+      "year": 1994,
+      "language": "en",
+      "genre_ids": [
+        "g_desert_rock",
+        "g_stoner_rock"
+      ],
+      "moods": [
+        "dreamy",
+        "spacey",
+        "hypnotic"
+      ],
+      "energy": 4,
+      "danceability": 2,
+      "tempo_feel": 3,
+      "suitable_occasion_ids": [
+        "o_late_night_drive",
+        "o_deep_focus",
+        "o_sundowners"
+      ],
+      "explicit": null
+    },
+    {
+      "id": "s_023",
+      "title": "Whitewater",
+      "artist_id": "a_kyuss",
+      "album": "Welcome to Sky Valley",
+      "year": 1994,
+      "language": "en",
+      "genre_ids": [
+        "g_desert_rock",
+        "g_stoner_rock"
+      ],
+      "moods": [
+        "hypnotic",
+        "epic",
+        "driving"
+      ],
+      "energy": 6,
+      "danceability": 3,
+      "tempo_feel": 5,
+      "suitable_occasion_ids": [
+        "o_late_night_drive",
+        "o_road_trip",
+        "o_deep_focus"
+      ],
+      "explicit": null
+    },
+    {
+      "id": "s_024",
+      "title": "One Inch Man",
+      "artist_id": "a_kyuss",
+      "album": "...And the Circus Leaves Town",
+      "year": 1995,
+      "language": "en",
+      "genre_ids": [
+        "g_desert_rock",
+        "g_stoner_rock"
+      ],
+      "moods": [
+        "groovy",
+        "heavy",
+        "driving"
+      ],
+      "energy": 8,
+      "danceability": 5,
+      "tempo_feel": 6,
+      "suitable_occasion_ids": [
+        "o_road_trip",
+        "o_braai",
+        "o_pre_gig_warmup"
+      ],
+      "explicit": null
+    },
+    {
+      "id": "s_025",
+      "title": "No One Knows",
+      "artist_id": "a_queens_of_the_stone_age",
+      "album": "Songs for the Deaf",
+      "year": 2002,
+      "language": "en",
+      "genre_ids": [
+        "g_desert_rock",
+        "g_hard_rock"
+      ],
+      "moods": [
+        "driving",
+        "groovy",
+        "energetic"
+      ],
+      "energy": 8,
+      "danceability": 7,
+      "tempo_feel": 7,
+      "suitable_occasion_ids": [
+        "o_house_party",
+        "o_road_trip",
+        "o_braai",
+        "o_workout"
+      ],
+      "explicit": null
+    },
+    {
+      "id": "s_026",
+      "title": "Go with the Flow",
+      "artist_id": "a_queens_of_the_stone_age",
+      "album": "Songs for the Deaf",
+      "year": 2002,
+      "language": "en",
+      "genre_ids": [
+        "g_desert_rock",
+        "g_hard_rock"
+      ],
+      "moods": [
+        "driving",
+        "energetic",
+        "euphoric"
+      ],
+      "energy": 9,
+      "danceability": 7,
+      "tempo_feel": 8,
+      "suitable_occasion_ids": [
+        "o_workout",
+        "o_road_trip",
+        "o_house_party"
+      ],
+      "explicit": null
+    },
+    {
+      "id": "s_027",
+      "title": "Feel Good Hit of the Summer",
+      "artist_id": "a_queens_of_the_stone_age",
+      "album": "Rated R",
+      "year": 2000,
+      "language": "en",
+      "genre_ids": [
+        "g_stoner_rock",
+        "g_hard_rock"
+      ],
+      "moods": [
+        "heavy",
+        "energetic",
+        "defiant"
+      ],
+      "energy": 9,
+      "danceability": 5,
+      "tempo_feel": 8,
+      "suitable_occasion_ids": [
+        "o_pre_gig_warmup",
+        "o_workout"
+      ],
+      "explicit": true
+    },
+    {
+      "id": "s_028",
+      "title": "I Sat by the Ocean",
+      "artist_id": "a_queens_of_the_stone_age",
+      "album": "...Like Clockwork",
+      "year": 2013,
+      "language": "en",
+      "genre_ids": [
+        "g_hard_rock",
+        "g_desert_rock"
+      ],
+      "moods": [
+        "uplifting",
+        "driving",
+        "groovy"
+      ],
+      "energy": 6,
+      "danceability": 6,
+      "tempo_feel": 6,
+      "suitable_occasion_ids": [
+        "o_sundowners",
+        "o_road_trip",
+        "o_braai",
+        "o_chill_sunday"
+      ],
+      "explicit": null
+    },
+    {
+      "id": "s_029",
+      "title": "The Way You Used to Do",
+      "artist_id": "a_queens_of_the_stone_age",
+      "album": "Villains",
+      "year": 2017,
+      "language": "en",
+      "genre_ids": [
+        "g_hard_rock"
+      ],
+      "moods": [
+        "groovy",
+        "playful",
+        "energetic"
+      ],
+      "energy": 7,
+      "danceability": 9,
+      "tempo_feel": 6,
+      "suitable_occasion_ids": [
+        "o_house_party",
+        "o_braai",
+        "o_road_trip"
+      ],
+      "explicit": null
+    },
+    {
+      "id": "s_030",
+      "title": "Holy Mountain",
+      "artist_id": "a_sleep",
+      "album": "Sleep's Holy Mountain",
+      "year": 1992,
+      "language": "en",
+      "genre_ids": [
+        "g_stoner_rock",
+        "g_doom_metal"
+      ],
+      "moods": [
+        "heavy",
+        "hypnotic",
+        "gritty"
+      ],
+      "energy": 6,
+      "danceability": 2,
+      "tempo_feel": 2,
+      "suitable_occasion_ids": [
+        "o_pre_gig_warmup",
+        "o_late_night_drive",
+        "o_deep_focus"
+      ],
+      "explicit": null
+    },
+    {
+      "id": "s_031",
+      "title": "Dopesmoker",
+      "artist_id": "a_sleep",
+      "album": "Dopesmoker",
+      "year": 2003,
+      "language": "en",
+      "genre_ids": [
+        "g_stoner_rock",
+        "g_doom_metal"
+      ],
+      "moods": [
+        "hypnotic",
+        "heavy",
+        "epic"
+      ],
+      "energy": 5,
+      "danceability": 1,
+      "tempo_feel": 1,
+      "suitable_occasion_ids": [
+        "o_deep_focus",
+        "o_late_night_drive"
+      ],
+      "explicit": null,
+      "notes": "Single track of roughly an hour - a whole-session track, not for short playlists."
+    },
+    {
+      "id": "s_032",
+      "title": "Funeralopolis",
+      "artist_id": "a_electric_wizard",
+      "album": "Dopethrone",
+      "year": 2000,
+      "language": "en",
+      "genre_ids": [
+        "g_doom_metal",
+        "g_stoner_rock"
+      ],
+      "moods": [
+        "heavy",
+        "gritty",
+        "hypnotic"
+      ],
+      "energy": 7,
+      "danceability": 1,
+      "tempo_feel": 2,
+      "suitable_occasion_ids": [
+        "o_pre_gig_warmup"
+      ],
+      "explicit": null
+    },
+    {
+      "id": "s_033",
+      "title": "King of the Road",
+      "artist_id": "a_fu_manchu",
+      "album": "King of the Road",
+      "year": 1999,
+      "language": "en",
+      "genre_ids": [
+        "g_stoner_rock"
+      ],
+      "moods": [
+        "driving",
+        "groovy",
+        "energetic"
+      ],
+      "energy": 8,
+      "danceability": 6,
+      "tempo_feel": 8,
+      "suitable_occasion_ids": [
+        "o_road_trip",
+        "o_braai",
+        "o_house_party",
+        "o_workout"
+      ],
+      "explicit": null
+    },
+    {
+      "id": "s_034",
+      "title": "Space Lord",
+      "artist_id": "a_monster_magnet",
+      "album": "Powertrip",
+      "year": 1998,
+      "language": "en",
+      "genre_ids": [
+        "g_stoner_rock",
+        "g_space_rock"
+      ],
+      "moods": [
+        "playful",
+        "driving",
+        "groovy"
+      ],
+      "energy": 8,
+      "danceability": 6,
+      "tempo_feel": 6,
+      "suitable_occasion_ids": [
+        "o_pre_gig_warmup",
+        "o_road_trip",
+        "o_braai",
+        "o_house_party",
+        "o_workout"
+      ],
+      "explicit": null
+    },
+    {
+      "id": "s_035",
+      "title": "Electric Worry",
+      "artist_id": "a_clutch",
+      "album": "From Beale Street to Oblivion",
+      "year": 2007,
+      "language": "en",
+      "genre_ids": [
+        "g_stoner_rock",
+        "g_hard_rock"
+      ],
+      "moods": [
+        "groovy",
+        "gritty",
+        "driving"
+      ],
+      "energy": 8,
+      "danceability": 6,
+      "tempo_feel": 6,
+      "suitable_occasion_ids": [
+        "o_road_trip",
+        "o_braai",
+        "o_workout",
+        "o_house_party"
+      ],
+      "explicit": null
+    },
+    {
+      "id": "s_036",
+      "title": "Gifted by the Wind",
+      "artist_id": "a_earthless",
+      "album": "Black Heaven",
+      "year": 2018,
+      "language": "instrumental",
+      "genre_ids": [
+        "g_heavy_psych",
+        "g_space_rock"
+      ],
+      "moods": [
+        "driving",
+        "epic",
+        "hypnotic"
+      ],
+      "energy": 8,
+      "danceability": 3,
+      "tempo_feel": 6,
+      "suitable_occasion_ids": [
+        "o_road_trip",
+        "o_late_night_drive",
+        "o_workout"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_037",
+      "title": "Black Heaven",
+      "artist_id": "a_earthless",
+      "album": "Black Heaven",
+      "year": 2018,
+      "language": "instrumental",
+      "genre_ids": [
+        "g_heavy_psych"
+      ],
+      "moods": [
+        "dreamy",
+        "hypnotic",
+        "epic"
+      ],
+      "energy": 6,
+      "danceability": 2,
+      "tempo_feel": 4,
+      "suitable_occasion_ids": [
+        "o_deep_focus",
+        "o_late_night_drive",
+        "o_sundowners"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_038",
+      "title": "Compendium",
+      "artist_id": "a_elder",
+      "album": "Lore",
+      "year": 2015,
+      "language": "en",
+      "genre_ids": [
+        "g_heavy_psych",
+        "g_stoner_rock"
+      ],
+      "moods": [
+        "epic",
+        "hypnotic",
+        "driving"
+      ],
+      "energy": 6,
+      "danceability": 2,
+      "tempo_feel": 4,
+      "suitable_occasion_ids": [
+        "o_deep_focus",
+        "o_road_trip",
+        "o_late_night_drive"
+      ],
+      "explicit": null
+    },
+    {
+      "id": "s_039",
+      "title": "Sanctuary",
+      "artist_id": "a_elder",
+      "album": "Reflections of a Floating World",
+      "year": 2017,
+      "language": "en",
+      "genre_ids": [
+        "g_heavy_psych"
+      ],
+      "moods": [
+        "dreamy",
+        "epic",
+        "hypnotic"
+      ],
+      "energy": 5,
+      "danceability": 2,
+      "tempo_feel": 4,
+      "suitable_occasion_ids": [
+        "o_deep_focus",
+        "o_sundowners",
+        "o_late_night_drive"
+      ],
+      "explicit": null
+    },
+    {
+      "id": "s_040",
+      "title": "Ain't Fit to Live Here",
+      "artist_id": "a_graveyard",
+      "album": "Hisingen Blues",
+      "year": 2011,
+      "language": "en",
+      "genre_ids": [
+        "g_blues_rock",
+        "g_hard_rock"
+      ],
+      "moods": [
+        "gritty",
+        "driving",
+        "groovy"
+      ],
+      "energy": 7,
+      "danceability": 6,
+      "tempo_feel": 6,
+      "suitable_occasion_ids": [
+        "o_braai",
+        "o_road_trip",
+        "o_house_party"
+      ],
+      "explicit": null
+    },
+    {
+      "id": "s_041",
+      "title": "Woman",
+      "artist_id": "a_wolfmother",
+      "album": "Wolfmother",
+      "year": 2005,
+      "language": "en",
+      "genre_ids": [
+        "g_hard_rock",
+        "g_stoner_rock"
+      ],
+      "moods": [
+        "energetic",
+        "driving",
+        "playful"
+      ],
+      "energy": 9,
+      "danceability": 7,
+      "tempo_feel": 7,
+      "suitable_occasion_ids": [
+        "o_house_party",
+        "o_braai",
+        "o_road_trip",
+        "o_workout",
+        "o_pre_gig_warmup"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_042",
+      "title": "Joker & the Thief",
+      "artist_id": "a_wolfmother",
+      "album": "Wolfmother",
+      "year": 2005,
+      "language": "en",
+      "genre_ids": [
+        "g_hard_rock",
+        "g_stoner_rock"
+      ],
+      "moods": [
+        "energetic",
+        "driving",
+        "gritty"
+      ],
+      "energy": 9,
+      "danceability": 6,
+      "tempo_feel": 8,
+      "suitable_occasion_ids": [
+        "o_workout",
+        "o_road_trip",
+        "o_pre_gig_warmup",
+        "o_house_party"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_043",
+      "title": "White Unicorn",
+      "artist_id": "a_wolfmother",
+      "album": "Wolfmother",
+      "year": 2005,
+      "language": "en",
+      "genre_ids": [
+        "g_hard_rock",
+        "g_psychedelic_rock"
+      ],
+      "moods": [
+        "dreamy",
+        "mellow",
+        "warm"
+      ],
+      "energy": 5,
+      "danceability": 3,
+      "tempo_feel": 3,
+      "suitable_occasion_ids": [
+        "o_chill_sunday",
+        "o_late_night_drive",
+        "o_sundowners"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_044",
+      "title": "Dirt Preachers",
+      "artist_id": "a_all_them_witches",
+      "album": "Dying Surfer Meets His Maker",
+      "year": 2015,
+      "language": "en",
+      "genre_ids": [
+        "g_heavy_psych",
+        "g_blues_rock"
+      ],
+      "moods": [
+        "groovy",
+        "gritty",
+        "hypnotic"
+      ],
+      "energy": 6,
+      "danceability": 4,
+      "tempo_feel": 5,
+      "suitable_occasion_ids": [
+        "o_road_trip",
+        "o_braai",
+        "o_late_night_drive"
+      ],
+      "explicit": null
+    },
+    {
+      "id": "s_045",
+      "title": "Paint Me Silver",
+      "artist_id": "a_pond",
+      "album": "The Weather",
+      "year": 2017,
+      "language": "en",
+      "genre_ids": [
+        "g_neo_psychedelia",
+        "g_psychedelic_pop"
+      ],
+      "moods": [
+        "playful",
+        "groovy",
+        "euphoric"
+      ],
+      "energy": 7,
+      "danceability": 7,
+      "tempo_feel": 6,
+      "suitable_occasion_ids": [
+        "o_house_party",
+        "o_road_trip",
+        "o_braai",
+        "o_sundowners"
+      ],
+      "explicit": null
+    },
+    {
+      "id": "s_046",
+      "title": "Catamaran",
+      "artist_id": "a_allah_las",
+      "album": "Allah-Las",
+      "year": 2012,
+      "language": "en",
+      "genre_ids": [
+        "g_neo_psychedelia",
+        "g_garage_rock"
+      ],
+      "moods": [
+        "laid_back",
+        "warm",
+        "nostalgic"
+      ],
+      "energy": 5,
+      "danceability": 6,
+      "tempo_feel": 5,
+      "suitable_occasion_ids": [
+        "o_sundowners",
+        "o_braai",
+        "o_chill_sunday",
+        "o_road_trip",
+        "o_dinner_party"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_047",
+      "title": "Had It All",
+      "artist_id": "a_allah_las",
+      "album": "Worship the Sun",
+      "year": 2014,
+      "language": "en",
+      "genre_ids": [
+        "g_neo_psychedelia",
+        "g_garage_rock"
+      ],
+      "moods": [
+        "laid_back",
+        "dreamy",
+        "warm"
+      ],
+      "energy": 4,
+      "danceability": 5,
+      "tempo_feel": 4,
+      "suitable_occasion_ids": [
+        "o_chill_sunday",
+        "o_sundowners",
+        "o_romantic_dinner",
+        "o_dinner_party"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_048",
+      "title": "Rattlesnake",
+      "artist_id": "a_king_gizzard",
+      "album": "Flying Microtonal Banana",
+      "year": 2017,
+      "language": "en",
+      "genre_ids": [
+        "g_heavy_psych",
+        "g_neo_psychedelia"
+      ],
+      "moods": [
+        "driving",
+        "energetic",
+        "hypnotic"
+      ],
+      "energy": 8,
+      "danceability": 6,
+      "tempo_feel": 8,
+      "suitable_occasion_ids": [
+        "o_road_trip",
+        "o_workout",
+        "o_pre_gig_warmup",
+        "o_house_party"
+      ],
+      "explicit": null
+    },
+    {
+      "id": "s_049",
+      "title": "Robot Stop",
+      "artist_id": "a_king_gizzard",
+      "album": "Nonagon Infinity",
+      "year": 2016,
+      "language": "en",
+      "genre_ids": [
+        "g_heavy_psych",
+        "g_garage_rock"
+      ],
+      "moods": [
+        "energetic",
+        "frantic",
+        "driving"
+      ],
+      "energy": 9,
+      "danceability": 6,
+      "tempo_feel": 9,
+      "suitable_occasion_ids": [
+        "o_workout",
+        "o_pre_gig_warmup",
+        "o_house_party"
+      ],
+      "explicit": null
+    },
+    {
+      "id": "s_050",
+      "title": "Elephant",
+      "artist_id": "a_tame_impala",
+      "album": "Lonerism",
+      "year": 2012,
+      "language": "en",
+      "genre_ids": [
+        "g_neo_psychedelia"
+      ],
+      "moods": [
+        "gritty",
+        "groovy",
+        "energetic"
+      ],
+      "energy": 8,
+      "danceability": 7,
+      "tempo_feel": 6,
+      "suitable_occasion_ids": [
+        "o_house_party",
+        "o_workout",
+        "o_road_trip",
+        "o_braai"
+      ],
+      "explicit": null
+    },
+    {
+      "id": "s_051",
+      "title": "Feels Like We Only Go Backwards",
+      "artist_id": "a_tame_impala",
+      "album": "Lonerism",
+      "year": 2012,
+      "language": "en",
+      "genre_ids": [
+        "g_neo_psychedelia",
+        "g_psychedelic_pop"
+      ],
+      "moods": [
+        "dreamy",
+        "warm",
+        "nostalgic"
+      ],
+      "energy": 5,
+      "danceability": 6,
+      "tempo_feel": 4,
+      "suitable_occasion_ids": [
+        "o_road_trip",
+        "o_sundowners",
+        "o_dinner_party",
+        "o_chill_sunday",
+        "o_romantic_dinner"
+      ],
+      "explicit": null
+    },
+    {
+      "id": "s_052",
+      "title": "The Less I Know the Better",
+      "artist_id": "a_tame_impala",
+      "album": "Currents",
+      "year": 2015,
+      "language": "en",
+      "genre_ids": [
+        "g_psychedelic_pop",
+        "g_neo_psychedelia"
+      ],
+      "moods": [
+        "groovy",
+        "playful",
+        "euphoric"
+      ],
+      "energy": 7,
+      "danceability": 9,
+      "tempo_feel": 6,
+      "suitable_occasion_ids": [
+        "o_house_party",
+        "o_braai",
+        "o_road_trip",
+        "o_sundowners"
+      ],
+      "explicit": null
+    },
+    {
+      "id": "s_053",
+      "title": "Let It Happen",
+      "artist_id": "a_tame_impala",
+      "album": "Currents",
+      "year": 2015,
+      "language": "en",
+      "genre_ids": [
+        "g_psychedelic_pop",
+        "g_neo_psychedelia"
+      ],
+      "moods": [
+        "euphoric",
+        "driving",
+        "hypnotic"
+      ],
+      "energy": 7,
+      "danceability": 7,
+      "tempo_feel": 6,
+      "suitable_occasion_ids": [
+        "o_road_trip",
+        "o_workout",
+        "o_house_party",
+        "o_late_night_drive"
+      ],
+      "explicit": null
+    },
+    {
+      "id": "s_054",
+      "title": "Eventually",
+      "artist_id": "a_tame_impala",
+      "album": "Currents",
+      "year": 2015,
+      "language": "en",
+      "genre_ids": [
+        "g_psychedelic_pop",
+        "g_neo_psychedelia"
+      ],
+      "moods": [
+        "melancholic",
+        "dreamy",
+        "warm"
+      ],
+      "energy": 5,
+      "danceability": 4,
+      "tempo_feel": 4,
+      "suitable_occasion_ids": [
+        "o_sundowners",
+        "o_late_night_drive",
+        "o_rainy_day"
+      ],
+      "explicit": null
+    },
+    {
+      "id": "s_055",
+      "title": "Yes I'm Changing",
+      "artist_id": "a_tame_impala",
+      "album": "Currents",
+      "year": 2015,
+      "language": "en",
+      "genre_ids": [
+        "g_psychedelic_pop"
+      ],
+      "moods": [
+        "dreamy",
+        "mellow",
+        "melancholic"
+      ],
+      "energy": 3,
+      "danceability": 4,
+      "tempo_feel": 3,
+      "suitable_occasion_ids": [
+        "o_romantic_dinner",
+        "o_chill_sunday",
+        "o_sundowners",
+        "o_rainy_day"
+      ],
+      "explicit": null
+    },
+    {
+      "id": "s_056",
+      "title": "Borderline",
+      "artist_id": "a_tame_impala",
+      "album": "The Slow Rush",
+      "year": 2020,
+      "language": "en",
+      "genre_ids": [
+        "g_psychedelic_pop"
+      ],
+      "moods": [
+        "dreamy",
+        "groovy",
+        "warm"
+      ],
+      "energy": 5,
+      "danceability": 7,
+      "tempo_feel": 5,
+      "suitable_occasion_ids": [
+        "o_sundowners",
+        "o_road_trip",
+        "o_chill_sunday",
+        "o_dinner_party"
+      ],
+      "explicit": null
+    },
+    {
+      "id": "s_057",
+      "title": "Maria También",
+      "artist_id": "a_khruangbin",
+      "album": "Con Todo el Mundo",
+      "year": 2018,
+      "genre_ids": [
+        "g_psychedelic_funk",
+        "g_neo_psychedelia"
+      ],
+      "moods": [
+        "laid_back",
+        "groovy",
+        "warm"
+      ],
+      "energy": 4,
+      "danceability": 6,
+      "tempo_feel": 4,
+      "suitable_occasion_ids": [
+        "o_dinner_party",
+        "o_romantic_dinner",
+        "o_chill_sunday",
+        "o_sundowners",
+        "o_deep_focus",
+        "o_braai"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_058",
+      "title": "Evan Finds the Third Room",
+      "artist_id": "a_khruangbin",
+      "album": "Con Todo el Mundo",
+      "year": 2018,
+      "genre_ids": [
+        "g_psychedelic_funk"
+      ],
+      "moods": [
+        "groovy",
+        "laid_back",
+        "warm"
+      ],
+      "energy": 5,
+      "danceability": 7,
+      "tempo_feel": 5,
+      "suitable_occasion_ids": [
+        "o_dinner_party",
+        "o_chill_sunday",
+        "o_sundowners",
+        "o_braai"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_059",
+      "title": "August 10",
+      "artist_id": "a_khruangbin",
+      "album": "Con Todo el Mundo",
+      "year": 2018,
+      "genre_ids": [
+        "g_psychedelic_funk",
+        "g_neo_psychedelia"
+      ],
+      "moods": [
+        "dreamy",
+        "laid_back",
+        "warm"
+      ],
+      "energy": 4,
+      "danceability": 5,
+      "tempo_feel": 4,
+      "suitable_occasion_ids": [
+        "o_romantic_dinner",
+        "o_chill_sunday",
+        "o_deep_focus",
+        "o_sundowners"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_060",
+      "title": "Time (You and I)",
+      "artist_id": "a_khruangbin",
+      "album": "Mordechai",
+      "year": 2020,
+      "genre_ids": [
+        "g_psychedelic_funk",
+        "g_soul"
+      ],
+      "moods": [
+        "groovy",
+        "warm",
+        "laid_back"
+      ],
+      "energy": 4,
+      "danceability": 7,
+      "tempo_feel": 4,
+      "suitable_occasion_ids": [
+        "o_dinner_party",
+        "o_romantic_dinner",
+        "o_sundowners",
+        "o_chill_sunday",
+        "o_road_trip"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_061",
+      "title": "Multi-Love",
+      "artist_id": "a_unknown_mortal_orchestra",
+      "album": "Multi-Love",
+      "year": 2015,
+      "language": "en",
+      "genre_ids": [
+        "g_psychedelic_funk",
+        "g_psychedelic_pop"
+      ],
+      "moods": [
+        "groovy",
+        "dreamy",
+        "warm"
+      ],
+      "energy": 5,
+      "danceability": 7,
+      "tempo_feel": 5,
+      "suitable_occasion_ids": [
+        "o_dinner_party",
+        "o_sundowners",
+        "o_romantic_dinner",
+        "o_chill_sunday"
+      ],
+      "explicit": null
+    },
+    {
+      "id": "s_062",
+      "title": "So Good at Being in Trouble",
+      "artist_id": "a_unknown_mortal_orchestra",
+      "album": "II",
+      "year": 2013,
+      "language": "en",
+      "genre_ids": [
+        "g_neo_psychedelia",
+        "g_psychedelic_funk"
+      ],
+      "moods": [
+        "laid_back",
+        "groovy",
+        "dreamy"
+      ],
+      "energy": 5,
+      "danceability": 6,
+      "tempo_feel": 5,
+      "suitable_occasion_ids": [
+        "o_chill_sunday",
+        "o_sundowners",
+        "o_road_trip",
+        "o_dinner_party"
+      ],
+      "explicit": null
+    },
+    {
+      "id": "s_063",
+      "title": "Shelter Song",
+      "artist_id": "a_temples",
+      "album": "Sun Structures",
+      "year": 2014,
+      "language": "en",
+      "genre_ids": [
+        "g_neo_psychedelia",
+        "g_psychedelic_pop"
+      ],
+      "moods": [
+        "uplifting",
+        "dreamy",
+        "warm"
+      ],
+      "energy": 6,
+      "danceability": 5,
+      "tempo_feel": 5,
+      "suitable_occasion_ids": [
+        "o_chill_sunday",
+        "o_sundowners",
+        "o_road_trip",
+        "o_braai"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_064",
+      "title": "Electric Feel",
+      "artist_id": "a_mgmt",
+      "album": "Oracular Spectacular",
+      "year": 2007,
+      "language": "en",
+      "genre_ids": [
+        "g_psychedelic_pop"
+      ],
+      "moods": [
+        "groovy",
+        "euphoric",
+        "playful"
+      ],
+      "energy": 7,
+      "danceability": 9,
+      "tempo_feel": 6,
+      "suitable_occasion_ids": [
+        "o_house_party",
+        "o_braai",
+        "o_sundowners",
+        "o_workout"
+      ],
+      "explicit": null
+    },
+    {
+      "id": "s_065",
+      "title": "White Rabbit",
+      "artist_id": "a_jefferson_airplane",
+      "album": "Surrealistic Pillow",
+      "year": 1967,
+      "language": "en",
+      "genre_ids": [
+        "g_psychedelic_rock"
+      ],
+      "moods": [
+        "trippy",
+        "hypnotic",
+        "dreamy"
+      ],
+      "energy": 6,
+      "danceability": 3,
+      "tempo_feel": 5,
+      "suitable_occasion_ids": [
+        "o_pre_gig_warmup",
+        "o_late_night_drive"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_066",
+      "title": "Somebody to Love",
+      "artist_id": "a_jefferson_airplane",
+      "album": "Surrealistic Pillow",
+      "year": 1967,
+      "language": "en",
+      "genre_ids": [
+        "g_psychedelic_rock"
+      ],
+      "moods": [
+        "energetic",
+        "defiant",
+        "driving"
+      ],
+      "energy": 8,
+      "danceability": 6,
+      "tempo_feel": 7,
+      "suitable_occasion_ids": [
+        "o_house_party",
+        "o_braai"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_067",
+      "title": "Sunshine of Your Love",
+      "artist_id": "a_cream",
+      "album": "Disraeli Gears",
+      "year": 1967,
+      "language": "en",
+      "genre_ids": [
+        "g_blues_rock",
+        "g_psychedelic_rock"
+      ],
+      "moods": [
+        "groovy",
+        "driving",
+        "gritty"
+      ],
+      "energy": 8,
+      "danceability": 5,
+      "tempo_feel": 5,
+      "suitable_occasion_ids": [
+        "o_braai",
+        "o_road_trip",
+        "o_pre_gig_warmup"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_068",
+      "title": "Kashmir",
+      "artist_id": "a_led_zeppelin",
+      "album": "Physical Graffiti",
+      "year": 1975,
+      "language": "en",
+      "genre_ids": [
+        "g_hard_rock"
+      ],
+      "moods": [
+        "epic",
+        "hypnotic",
+        "driving"
+      ],
+      "energy": 8,
+      "danceability": 3,
+      "tempo_feel": 4,
+      "suitable_occasion_ids": [
+        "o_road_trip",
+        "o_pre_gig_warmup",
+        "o_late_night_drive"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_069",
+      "title": "Immigrant Song",
+      "artist_id": "a_led_zeppelin",
+      "album": "Led Zeppelin III",
+      "year": 1970,
+      "language": "en",
+      "genre_ids": [
+        "g_hard_rock"
+      ],
+      "moods": [
+        "driving",
+        "defiant",
+        "energetic"
+      ],
+      "energy": 9,
+      "danceability": 4,
+      "tempo_feel": 9,
+      "suitable_occasion_ids": [
+        "o_workout",
+        "o_pre_gig_warmup"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_070",
+      "title": "Going to California",
+      "artist_id": "a_led_zeppelin",
+      "album": "Led Zeppelin IV",
+      "year": 1971,
+      "language": "en",
+      "genre_ids": [
+        "g_blues_rock"
+      ],
+      "moods": [
+        "mellow",
+        "warm",
+        "nostalgic"
+      ],
+      "energy": 3,
+      "danceability": 2,
+      "tempo_feel": 2,
+      "suitable_occasion_ids": [
+        "o_chill_sunday",
+        "o_romantic_dinner",
+        "o_sundowners",
+        "o_rainy_day"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_071",
+      "title": "Black Dog",
+      "artist_id": "a_led_zeppelin",
+      "album": "Led Zeppelin IV",
+      "year": 1971,
+      "language": "en",
+      "genre_ids": [
+        "g_hard_rock",
+        "g_blues_rock"
+      ],
+      "moods": [
+        "groovy",
+        "driving",
+        "gritty"
+      ],
+      "energy": 9,
+      "danceability": 5,
+      "tempo_feel": 6,
+      "suitable_occasion_ids": [
+        "o_road_trip",
+        "o_house_party",
+        "o_braai",
+        "o_pre_gig_warmup"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_072",
+      "title": "Black Magic Woman",
+      "artist_id": "a_santana",
+      "album": "Abraxas",
+      "year": 1970,
+      "language": "en",
+      "genre_ids": [
+        "g_latin_rock",
+        "g_psychedelic_rock"
+      ],
+      "moods": [
+        "sensual",
+        "groovy",
+        "warm"
+      ],
+      "energy": 5,
+      "danceability": 5,
+      "tempo_feel": 4,
+      "suitable_occasion_ids": [
+        "o_chill_sunday",
+        "o_sundowners",
+        "o_braai",
+        "o_road_trip",
+        "o_dinner_party"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_073",
+      "title": "Oye Como Va",
+      "artist_id": "a_santana",
+      "album": "Abraxas",
+      "year": 1970,
+      "language": "en",
+      "genre_ids": [
+        "g_latin_rock"
+      ],
+      "moods": [
+        "groovy",
+        "playful",
+        "warm"
+      ],
+      "energy": 7,
+      "danceability": 9,
+      "tempo_feel": 6,
+      "suitable_occasion_ids": [
+        "o_braai",
+        "o_house_party",
+        "o_dinner_party",
+        "o_sundowners"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_074",
+      "title": "You're Gonna Miss Me",
+      "artist_id": "a_thirteenth_floor_elevators",
+      "album": "The Psychedelic Sounds of the 13th Floor Elevators",
+      "year": 1966,
+      "language": "en",
+      "genre_ids": [
+        "g_garage_rock",
+        "g_psychedelic_rock"
+      ],
+      "moods": [
+        "gritty",
+        "driving",
+        "trippy"
+      ],
+      "energy": 7,
+      "danceability": 5,
+      "tempo_feel": 7,
+      "suitable_occasion_ids": [
+        "o_pre_gig_warmup",
+        "o_road_trip"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_075",
+      "title": "Alone Again Or",
+      "artist_id": "a_love",
+      "album": "Forever Changes",
+      "year": 1967,
+      "language": "en",
+      "genre_ids": [
+        "g_psychedelic_rock"
+      ],
+      "moods": [
+        "dreamy",
+        "warm",
+        "nostalgic"
+      ],
+      "energy": 4,
+      "danceability": 4,
+      "tempo_feel": 4,
+      "suitable_occasion_ids": [
+        "o_chill_sunday",
+        "o_sundowners",
+        "o_dinner_party",
+        "o_romantic_dinner"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_076",
+      "title": "Summertime Blues",
+      "artist_id": "a_blue_cheer",
+      "album": "Vincebus Eruptum",
+      "year": 1968,
+      "language": "en",
+      "genre_ids": [
+        "g_hard_rock",
+        "g_garage_rock"
+      ],
+      "moods": [
+        "heavy",
+        "defiant",
+        "energetic"
+      ],
+      "energy": 9,
+      "danceability": 4,
+      "tempo_feel": 7,
+      "suitable_occasion_ids": [
+        "o_pre_gig_warmup",
+        "o_workout"
+      ],
+      "explicit": null
+    },
+    {
+      "id": "s_077",
+      "title": "I Want You So Hard (Boy's Bad News)",
+      "artist_id": "a_eagles_of_death_metal",
+      "album": "Death by Sexy",
+      "year": 2006,
+      "language": "en",
+      "genre_ids": [
+        "g_garage_rock",
+        "g_hard_rock"
+      ],
+      "moods": [
+        "playful",
+        "groovy",
+        "energetic"
+      ],
+      "energy": 8,
+      "danceability": 8,
+      "tempo_feel": 7,
+      "suitable_occasion_ids": [
+        "o_house_party",
+        "o_braai",
+        "o_road_trip"
+      ],
+      "explicit": null
+    },
+    {
+      "id": "s_078",
+      "title": "Gold on the Ceiling",
+      "artist_id": "a_the_black_keys",
+      "album": "El Camino",
+      "year": 2011,
+      "language": "en",
+      "genre_ids": [
+        "g_blues_rock",
+        "g_garage_rock"
+      ],
+      "moods": [
+        "groovy",
+        "energetic",
+        "driving"
+      ],
+      "energy": 8,
+      "danceability": 8,
+      "tempo_feel": 7,
+      "suitable_occasion_ids": [
+        "o_house_party",
+        "o_braai",
+        "o_road_trip",
+        "o_workout"
+      ],
+      "explicit": null
+    },
+    {
+      "id": "s_079",
+      "title": "Lonely Boy",
+      "artist_id": "a_the_black_keys",
+      "album": "El Camino",
+      "year": 2011,
+      "language": "en",
+      "genre_ids": [
+        "g_blues_rock",
+        "g_garage_rock"
+      ],
+      "moods": [
+        "groovy",
+        "energetic",
+        "playful"
+      ],
+      "energy": 8,
+      "danceability": 8,
+      "tempo_feel": 7,
+      "suitable_occasion_ids": [
+        "o_house_party",
+        "o_braai",
+        "o_road_trip",
+        "o_workout"
+      ],
+      "explicit": null
+    },
+    {
+      "id": "s_080",
+      "title": "Little Black Submarines",
+      "artist_id": "a_the_black_keys",
+      "album": "El Camino",
+      "year": 2011,
+      "language": "en",
+      "genre_ids": [
+        "g_blues_rock"
+      ],
+      "moods": [
+        "melancholic",
+        "driving",
+        "epic"
+      ],
+      "energy": 5,
+      "danceability": 4,
+      "tempo_feel": 5,
+      "suitable_occasion_ids": [
+        "o_road_trip",
+        "o_late_night_drive",
+        "o_chill_sunday"
+      ],
+      "explicit": null
+    },
+    {
+      "id": "s_081",
+      "title": "Keep on Swinging",
+      "artist_id": "a_rival_sons",
+      "album": "Head Down",
+      "year": 2012,
+      "language": "en",
+      "genre_ids": [
+        "g_blues_rock",
+        "g_hard_rock"
+      ],
+      "moods": [
+        "groovy",
+        "energetic",
+        "playful"
+      ],
+      "energy": 8,
+      "danceability": 7,
+      "tempo_feel": 7,
+      "suitable_occasion_ids": [
+        "o_house_party",
+        "o_braai",
+        "o_road_trip"
+      ],
+      "explicit": null
+    },
+    {
+      "id": "s_082",
+      "title": "Zitti e buoni",
+      "artist_id": "a_maneskin",
+      "album": "Teatro d'ira - Vol. I",
+      "year": 2021,
+      "language": "it",
+      "genre_ids": [
+        "g_hard_rock",
+        "g_garage_rock"
+      ],
+      "moods": [
+        "energetic",
+        "defiant",
+        "driving"
+      ],
+      "energy": 9,
+      "danceability": 7,
+      "tempo_feel": 8,
+      "suitable_occasion_ids": [
+        "o_house_party",
+        "o_workout",
+        "o_pre_gig_warmup",
+        "o_road_trip"
+      ],
+      "explicit": null
+    },
+    {
+      "id": "s_083",
+      "title": "Move On Up",
+      "artist_id": "a_curtis_mayfield",
+      "album": "Curtis",
+      "year": 1970,
+      "language": "en",
+      "genre_ids": [
+        "g_soul",
+        "g_funk"
+      ],
+      "moods": [
+        "uplifting",
+        "joyful",
+        "energetic"
+      ],
+      "energy": 8,
+      "danceability": 8,
+      "tempo_feel": 7,
+      "suitable_occasion_ids": [
+        "o_braai",
+        "o_house_party",
+        "o_dinner_party",
+        "o_workout",
+        "o_road_trip"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_084",
+      "title": "What's Going On",
+      "artist_id": "a_marvin_gaye",
+      "album": "What's Going On",
+      "year": 1971,
+      "language": "en",
+      "genre_ids": [
+        "g_soul"
+      ],
+      "moods": [
+        "warm",
+        "soulful",
+        "mellow"
+      ],
+      "energy": 4,
+      "danceability": 6,
+      "tempo_feel": 4,
+      "suitable_occasion_ids": [
+        "o_chill_sunday",
+        "o_dinner_party",
+        "o_sundowners",
+        "o_romantic_dinner"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_085",
+      "title": "Sexual Healing",
+      "artist_id": "a_marvin_gaye",
+      "album": "Midnight Love",
+      "year": 1982,
+      "language": "en",
+      "genre_ids": [
+        "g_soul"
+      ],
+      "moods": [
+        "sensual",
+        "romantic",
+        "laid_back"
+      ],
+      "energy": 4,
+      "danceability": 7,
+      "tempo_feel": 4,
+      "suitable_occasion_ids": [
+        "o_romantic_dinner"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_086",
+      "title": "Superstition",
+      "artist_id": "a_stevie_wonder",
+      "album": "Talking Book",
+      "year": 1972,
+      "language": "en",
+      "genre_ids": [
+        "g_funk",
+        "g_soul"
+      ],
+      "moods": [
+        "groovy",
+        "energetic",
+        "playful"
+      ],
+      "energy": 8,
+      "danceability": 9,
+      "tempo_feel": 7,
+      "suitable_occasion_ids": [
+        "o_house_party",
+        "o_braai",
+        "o_workout",
+        "o_dinner_party"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_087",
+      "title": "Sir Duke",
+      "artist_id": "a_stevie_wonder",
+      "album": "Songs in the Key of Life",
+      "year": 1976,
+      "language": "en",
+      "genre_ids": [
+        "g_funk",
+        "g_soul"
+      ],
+      "moods": [
+        "joyful",
+        "uplifting",
+        "energetic"
+      ],
+      "energy": 8,
+      "danceability": 9,
+      "tempo_feel": 7,
+      "suitable_occasion_ids": [
+        "o_braai",
+        "o_house_party",
+        "o_dinner_party"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_088",
+      "title": "Ain't No Sunshine",
+      "artist_id": "a_bill_withers",
+      "album": "Just as I Am",
+      "year": 1971,
+      "language": "en",
+      "genre_ids": [
+        "g_soul"
+      ],
+      "moods": [
+        "melancholic",
+        "soulful",
+        "mellow"
+      ],
+      "energy": 3,
+      "danceability": 3,
+      "tempo_feel": 3,
+      "suitable_occasion_ids": [
+        "o_chill_sunday",
+        "o_rainy_day",
+        "o_romantic_dinner"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_089",
+      "title": "Lovely Day",
+      "artist_id": "a_bill_withers",
+      "album": "Menagerie",
+      "year": 1977,
+      "language": "en",
+      "genre_ids": [
+        "g_soul",
+        "g_funk"
+      ],
+      "moods": [
+        "uplifting",
+        "warm",
+        "joyful"
+      ],
+      "energy": 5,
+      "danceability": 8,
+      "tempo_feel": 5,
+      "suitable_occasion_ids": [
+        "o_braai",
+        "o_chill_sunday",
+        "o_dinner_party",
+        "o_sundowners"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_090",
+      "title": "Maggot Brain",
+      "artist_id": "a_funkadelic",
+      "album": "Maggot Brain",
+      "year": 1971,
+      "language": "instrumental",
+      "genre_ids": [
+        "g_psychedelic_funk"
+      ],
+      "moods": [
+        "melancholic",
+        "dreamy",
+        "epic"
+      ],
+      "energy": 3,
+      "danceability": 1,
+      "tempo_feel": 2,
+      "suitable_occasion_ids": [
+        "o_late_night_drive",
+        "o_deep_focus",
+        "o_rainy_day"
+      ],
+      "explicit": false,
+      "notes": "Guitar-led instrumental piece with a spoken intro."
+    },
+    {
+      "id": "s_091",
+      "title": "Flash Light",
+      "artist_id": "a_parliament",
+      "album": "Funkentelechy Vs. the Placebo Syndrome",
+      "year": 1977,
+      "language": "en",
+      "genre_ids": [
+        "g_funk"
+      ],
+      "moods": [
+        "groovy",
+        "playful",
+        "energetic"
+      ],
+      "energy": 8,
+      "danceability": 10,
+      "tempo_feel": 6,
+      "suitable_occasion_ids": [
+        "o_house_party",
+        "o_workout"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_092",
+      "title": "Shining Star",
+      "artist_id": "a_earth_wind_and_fire",
+      "album": "That's the Way of the World",
+      "year": 1975,
+      "language": "en",
+      "genre_ids": [
+        "g_funk",
+        "g_soul"
+      ],
+      "moods": [
+        "joyful",
+        "uplifting",
+        "energetic"
+      ],
+      "energy": 8,
+      "danceability": 9,
+      "tempo_feel": 7,
+      "suitable_occasion_ids": [
+        "o_house_party",
+        "o_braai",
+        "o_workout"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_093",
+      "title": "Feeling Good",
+      "artist_id": "a_nina_simone",
+      "album": "I Put a Spell on You",
+      "year": 1965,
+      "language": "en",
+      "genre_ids": [
+        "g_jazz",
+        "g_soul"
+      ],
+      "moods": [
+        "soulful",
+        "confident",
+        "moody"
+      ],
+      "energy": 4,
+      "danceability": 4,
+      "tempo_feel": 3,
+      "suitable_occasion_ids": [
+        "o_romantic_dinner",
+        "o_dinner_party",
+        "o_rainy_day"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_094",
+      "title": "Smooth Operator",
+      "artist_id": "a_sade",
+      "album": "Diamond Life",
+      "year": 1984,
+      "language": "en",
+      "genre_ids": [
+        "g_soul",
+        "g_jazz"
+      ],
+      "moods": [
+        "sensual",
+        "smooth",
+        "laid_back"
+      ],
+      "energy": 3,
+      "danceability": 6,
+      "tempo_feel": 4,
+      "suitable_occasion_ids": [
+        "o_romantic_dinner",
+        "o_dinner_party",
+        "o_sundowners"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_095",
+      "title": "Rehab",
+      "artist_id": "a_amy_winehouse",
+      "album": "Back to Black",
+      "year": 2006,
+      "language": "en",
+      "genre_ids": [
+        "g_soul",
+        "g_jazz"
+      ],
+      "moods": [
+        "playful",
+        "defiant",
+        "groovy"
+      ],
+      "energy": 7,
+      "danceability": 8,
+      "tempo_feel": 6,
+      "suitable_occasion_ids": [
+        "o_house_party",
+        "o_dinner_party",
+        "o_braai",
+        "o_workout"
+      ],
+      "explicit": null
+    },
+    {
+      "id": "s_096",
+      "title": "Love Is a Losing Game",
+      "artist_id": "a_amy_winehouse",
+      "album": "Back to Black",
+      "year": 2006,
+      "language": "en",
+      "genre_ids": [
+        "g_soul"
+      ],
+      "moods": [
+        "melancholic",
+        "romantic",
+        "mellow"
+      ],
+      "energy": 2,
+      "danceability": 2,
+      "tempo_feel": 2,
+      "suitable_occasion_ids": [
+        "o_romantic_dinner",
+        "o_rainy_day"
+      ],
+      "explicit": null
+    },
+    {
+      "id": "s_097",
+      "title": "Lover, You Should've Come Over",
+      "artist_id": "a_jeff_buckley",
+      "album": "Grace",
+      "year": 1994,
+      "language": "en",
+      "genre_ids": [
+        "g_singer_songwriter"
+      ],
+      "moods": [
+        "romantic",
+        "melancholic",
+        "soulful"
+      ],
+      "energy": 4,
+      "danceability": 2,
+      "tempo_feel": 3,
+      "suitable_occasion_ids": [
+        "o_romantic_dinner",
+        "o_rainy_day"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_098",
+      "title": "So What",
+      "artist_id": "a_miles_davis",
+      "album": "Kind of Blue",
+      "year": 1959,
+      "language": "instrumental",
+      "genre_ids": [
+        "g_jazz"
+      ],
+      "moods": [
+        "laid_back",
+        "cool",
+        "mellow"
+      ],
+      "energy": 4,
+      "danceability": 4,
+      "tempo_feel": 5,
+      "suitable_occasion_ids": [
+        "o_dinner_party",
+        "o_deep_focus",
+        "o_romantic_dinner",
+        "o_chill_sunday"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_099",
+      "title": "Blue in Green",
+      "artist_id": "a_miles_davis",
+      "album": "Kind of Blue",
+      "year": 1959,
+      "language": "instrumental",
+      "genre_ids": [
+        "g_jazz"
+      ],
+      "moods": [
+        "romantic",
+        "mellow",
+        "melancholic"
+      ],
+      "energy": 2,
+      "danceability": 1,
+      "tempo_feel": 1,
+      "suitable_occasion_ids": [
+        "o_romantic_dinner",
+        "o_deep_focus",
+        "o_rainy_day",
+        "o_chill_sunday"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_100",
+      "title": "Take Five",
+      "artist_id": "a_dave_brubeck",
+      "credited_as": "The Dave Brubeck Quartet",
+      "album": "Time Out",
+      "year": 1959,
+      "language": "instrumental",
+      "genre_ids": [
+        "g_jazz"
+      ],
+      "moods": [
+        "cool",
+        "playful",
+        "laid_back"
+      ],
+      "energy": 4,
+      "danceability": 5,
+      "tempo_feel": 5,
+      "suitable_occasion_ids": [
+        "o_dinner_party",
+        "o_deep_focus",
+        "o_chill_sunday"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_101",
+      "title": "Wave",
+      "artist_id": "a_antonio_carlos_jobim",
+      "album": "Wave",
+      "year": 1967,
+      "genre_ids": [
+        "g_bossa_nova",
+        "g_jazz"
+      ],
+      "moods": [
+        "romantic",
+        "laid_back",
+        "warm"
+      ],
+      "energy": 3,
+      "danceability": 5,
+      "tempo_feel": 4,
+      "suitable_occasion_ids": [
+        "o_romantic_dinner",
+        "o_dinner_party",
+        "o_chill_sunday",
+        "o_sundowners",
+        "o_deep_focus"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_102",
+      "title": "Mas Que Nada",
+      "artist_id": "a_jorge_ben",
+      "album": "Samba Esquema Novo",
+      "year": 1963,
+      "language": "pt",
+      "genre_ids": [
+        "g_bossa_nova"
+      ],
+      "moods": [
+        "joyful",
+        "playful",
+        "groovy"
+      ],
+      "energy": 8,
+      "danceability": 9,
+      "tempo_feel": 7,
+      "suitable_occasion_ids": [
+        "o_braai",
+        "o_house_party",
+        "o_dinner_party",
+        "o_sundowners"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_103",
+      "title": "A Minha Menina",
+      "artist_id": "a_os_mutantes",
+      "album": "Os Mutantes",
+      "year": 1968,
+      "language": "pt",
+      "genre_ids": [
+        "g_tropicalia",
+        "g_psychedelic_rock"
+      ],
+      "moods": [
+        "playful",
+        "warm",
+        "groovy"
+      ],
+      "energy": 7,
+      "danceability": 8,
+      "tempo_feel": 7,
+      "suitable_occasion_ids": [
+        "o_braai",
+        "o_house_party",
+        "o_sundowners",
+        "o_chill_sunday"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_104",
+      "title": "Three Little Birds",
+      "artist_id": "a_bob_marley",
+      "album": "Exodus",
+      "year": 1977,
+      "language": "en",
+      "genre_ids": [
+        "g_reggae"
+      ],
+      "moods": [
+        "laid_back",
+        "uplifting",
+        "warm"
+      ],
+      "energy": 4,
+      "danceability": 7,
+      "tempo_feel": 4,
+      "suitable_occasion_ids": [
+        "o_braai",
+        "o_chill_sunday",
+        "o_sundowners",
+        "o_road_trip"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_105",
+      "title": "Is This Love",
+      "artist_id": "a_bob_marley",
+      "album": "Kaya",
+      "year": 1978,
+      "language": "en",
+      "genre_ids": [
+        "g_reggae"
+      ],
+      "moods": [
+        "romantic",
+        "laid_back",
+        "warm"
+      ],
+      "energy": 4,
+      "danceability": 7,
+      "tempo_feel": 4,
+      "suitable_occasion_ids": [
+        "o_romantic_dinner",
+        "o_sundowners",
+        "o_braai",
+        "o_chill_sunday"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_106",
+      "title": "Could You Be Loved",
+      "artist_id": "a_bob_marley",
+      "album": "Uprising",
+      "year": 1980,
+      "language": "en",
+      "genre_ids": [
+        "g_reggae"
+      ],
+      "moods": [
+        "joyful",
+        "uplifting",
+        "groovy"
+      ],
+      "energy": 7,
+      "danceability": 9,
+      "tempo_feel": 6,
+      "suitable_occasion_ids": [
+        "o_braai",
+        "o_house_party",
+        "o_road_trip",
+        "o_workout"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_107",
+      "title": "Prisoner",
+      "artist_id": "a_lucky_dube",
+      "album": "Prisoner",
+      "year": 1989,
+      "language": "en",
+      "genre_ids": [
+        "g_reggae",
+        "g_afro_fusion"
+      ],
+      "moods": [
+        "groovy",
+        "defiant",
+        "uplifting"
+      ],
+      "energy": 6,
+      "danceability": 8,
+      "tempo_feel": 6,
+      "suitable_occasion_ids": [
+        "o_braai",
+        "o_road_trip"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_108",
+      "title": "La Femme d'Argent",
+      "artist_id": "a_air",
+      "album": "Moon Safari",
+      "year": 1998,
+      "language": "instrumental",
+      "genre_ids": [
+        "g_electronic",
+        "g_psychedelic_pop"
+      ],
+      "moods": [
+        "dreamy",
+        "hypnotic",
+        "mellow"
+      ],
+      "energy": 4,
+      "danceability": 5,
+      "tempo_feel": 4,
+      "suitable_occasion_ids": [
+        "o_deep_focus",
+        "o_late_night_drive",
+        "o_romantic_dinner",
+        "o_chill_sunday"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_109",
+      "title": "Sexy Boy",
+      "artist_id": "a_air",
+      "album": "Moon Safari",
+      "year": 1998,
+      "language": "en",
+      "genre_ids": [
+        "g_electronic",
+        "g_psychedelic_pop"
+      ],
+      "moods": [
+        "playful",
+        "groovy",
+        "laid_back"
+      ],
+      "energy": 5,
+      "danceability": 7,
+      "tempo_feel": 5,
+      "suitable_occasion_ids": [
+        "o_dinner_party",
+        "o_sundowners",
+        "o_house_party"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_110",
+      "title": "Get Lucky",
+      "artist_id": "a_daft_punk",
+      "album": "Random Access Memories",
+      "year": 2013,
+      "language": "en",
+      "genre_ids": [
+        "g_funk",
+        "g_electronic"
+      ],
+      "moods": [
+        "groovy",
+        "joyful",
+        "euphoric"
+      ],
+      "energy": 7,
+      "danceability": 10,
+      "tempo_feel": 6,
+      "suitable_occasion_ids": [
+        "o_house_party",
+        "o_braai",
+        "o_dinner_party",
+        "o_workout"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_111",
+      "title": "One More Time",
+      "artist_id": "a_daft_punk",
+      "album": "Discovery",
+      "year": 2001,
+      "language": "en",
+      "genre_ids": [
+        "g_electronic"
+      ],
+      "moods": [
+        "euphoric",
+        "joyful",
+        "energetic"
+      ],
+      "energy": 8,
+      "danceability": 10,
+      "tempo_feel": 7,
+      "suitable_occasion_ids": [
+        "o_house_party",
+        "o_workout"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_112",
+      "title": "Ballade de Melody Nelson",
+      "artist_id": "a_serge_gainsbourg",
+      "album": "Histoire de Melody Nelson",
+      "year": 1971,
+      "language": "fr",
+      "genre_ids": [
+        "g_chanson",
+        "g_psychedelic_pop"
+      ],
+      "moods": [
+        "romantic",
+        "dreamy",
+        "moody"
+      ],
+      "energy": 4,
+      "danceability": 3,
+      "tempo_feel": 3,
+      "suitable_occasion_ids": [
+        "o_romantic_dinner",
+        "o_late_night_drive",
+        "o_dinner_party"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_113",
+      "title": "Tous les garçons et les filles",
+      "artist_id": "a_francoise_hardy",
+      "year": 1962,
+      "language": "fr",
+      "genre_ids": [
+        "g_chanson"
+      ],
+      "moods": [
+        "nostalgic",
+        "mellow",
+        "warm"
+      ],
+      "energy": 4,
+      "danceability": 5,
+      "tempo_feel": 4,
+      "suitable_occasion_ids": [
+        "o_dinner_party",
+        "o_chill_sunday",
+        "o_romantic_dinner"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_114",
+      "title": "1901",
+      "artist_id": "a_phoenix",
+      "album": "Wolfgang Amadeus Phoenix",
+      "year": 2009,
+      "language": "en",
+      "genre_ids": [
+        "g_indie_rock"
+      ],
+      "moods": [
+        "energetic",
+        "uplifting",
+        "euphoric"
+      ],
+      "energy": 8,
+      "danceability": 8,
+      "tempo_feel": 7,
+      "suitable_occasion_ids": [
+        "o_house_party",
+        "o_road_trip",
+        "o_workout",
+        "o_sundowners"
+      ],
+      "explicit": null
+    },
+    {
+      "id": "s_115",
+      "title": "Il buono, il brutto, il cattivo",
+      "artist_id": "a_ennio_morricone",
+      "album": "Il buono, il brutto, il cattivo",
+      "year": 1966,
+      "language": "instrumental",
+      "genre_ids": [
+        "g_film_score"
+      ],
+      "moods": [
+        "cinematic",
+        "epic",
+        "playful"
+      ],
+      "energy": 7,
+      "danceability": 3,
+      "tempo_feel": 6,
+      "suitable_occasion_ids": [
+        "o_road_trip",
+        "o_pre_gig_warmup"
+      ],
+      "explicit": false,
+      "notes": "Main theme from the 1966 film soundtrack."
+    },
+    {
+      "id": "s_116",
+      "title": "Via con me",
+      "artist_id": "a_paolo_conte",
+      "album": "Paris milonga",
+      "year": 1981,
+      "language": "it",
+      "genre_ids": [
+        "g_canzone_italiana",
+        "g_jazz"
+      ],
+      "moods": [
+        "playful",
+        "warm",
+        "groovy"
+      ],
+      "energy": 6,
+      "danceability": 7,
+      "tempo_feel": 6,
+      "suitable_occasion_ids": [
+        "o_dinner_party",
+        "o_braai",
+        "o_sundowners"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_117",
+      "title": "Il mio canto libero",
+      "artist_id": "a_lucio_battisti",
+      "album": "Il mio canto libero",
+      "year": 1972,
+      "language": "it",
+      "genre_ids": [
+        "g_canzone_italiana"
+      ],
+      "moods": [
+        "romantic",
+        "warm",
+        "uplifting"
+      ],
+      "energy": 5,
+      "danceability": 3,
+      "tempo_feel": 4,
+      "suitable_occasion_ids": [
+        "o_romantic_dinner",
+        "o_chill_sunday"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_118",
+      "title": "Nel blu dipinto di blu (Volare)",
+      "artist_id": "a_domenico_modugno",
+      "year": 1958,
+      "language": "it",
+      "genre_ids": [
+        "g_canzone_italiana"
+      ],
+      "moods": [
+        "joyful",
+        "uplifting",
+        "nostalgic"
+      ],
+      "energy": 7,
+      "danceability": 7,
+      "tempo_feel": 6,
+      "suitable_occasion_ids": [
+        "o_dinner_party",
+        "o_braai"
+      ],
+      "explicit": false,
+      "notes": "1958 single."
+    },
+    {
+      "id": "s_119",
+      "title": "Barco Negro",
+      "artist_id": "a_mariza",
+      "language": "pt",
+      "genre_ids": [
+        "g_fado"
+      ],
+      "moods": [
+        "melancholic",
+        "soulful",
+        "romantic"
+      ],
+      "energy": 3,
+      "danceability": 1,
+      "tempo_feel": 3,
+      "suitable_occasion_ids": [
+        "o_romantic_dinner",
+        "o_rainy_day"
+      ],
+      "explicit": false,
+      "notes": "Album/year omitted: not confident in the exact release."
+    },
+    {
+      "id": "s_120",
+      "title": "Asimbonanga",
+      "artist_id": "a_johnny_clegg",
+      "credited_as": "Johnny Clegg & Savuka",
+      "album": "Third World Child",
+      "year": 1987,
+      "language": "en",
+      "genre_ids": [
+        "g_afro_fusion"
+      ],
+      "moods": [
+        "uplifting",
+        "defiant",
+        "warm"
+      ],
+      "energy": 6,
+      "danceability": 6,
+      "tempo_feel": 5,
+      "suitable_occasion_ids": [
+        "o_braai",
+        "o_chill_sunday",
+        "o_dinner_party",
+        "o_road_trip"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_121",
+      "title": "Scatterlings of Africa",
+      "artist_id": "a_johnny_clegg",
+      "credited_as": "Juluka",
+      "album": "Scatterlings",
+      "year": 1982,
+      "language": "en",
+      "genre_ids": [
+        "g_afro_fusion"
+      ],
+      "moods": [
+        "uplifting",
+        "warm",
+        "nostalgic"
+      ],
+      "energy": 6,
+      "danceability": 7,
+      "tempo_feel": 6,
+      "suitable_occasion_ids": [
+        "o_braai",
+        "o_road_trip",
+        "o_house_party",
+        "o_sundowners"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_122",
+      "title": "Great Heart",
+      "artist_id": "a_johnny_clegg",
+      "credited_as": "Johnny Clegg & Savuka",
+      "album": "Third World Child",
+      "year": 1987,
+      "language": "en",
+      "genre_ids": [
+        "g_afro_fusion"
+      ],
+      "moods": [
+        "joyful",
+        "energetic",
+        "uplifting"
+      ],
+      "energy": 8,
+      "danceability": 8,
+      "tempo_feel": 7,
+      "suitable_occasion_ids": [
+        "o_braai",
+        "o_house_party",
+        "o_road_trip"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_123",
+      "title": "Grazing in the Grass",
+      "artist_id": "a_hugh_masekela",
+      "album": "The Promise of a Future",
+      "year": 1968,
+      "language": "instrumental",
+      "genre_ids": [
+        "g_jazz",
+        "g_afro_fusion"
+      ],
+      "moods": [
+        "joyful",
+        "groovy",
+        "playful"
+      ],
+      "energy": 7,
+      "danceability": 9,
+      "tempo_feel": 6,
+      "suitable_occasion_ids": [
+        "o_braai",
+        "o_house_party",
+        "o_dinner_party",
+        "o_sundowners",
+        "o_road_trip"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_124",
+      "title": "Stimela (Coal Train)",
+      "artist_id": "a_hugh_masekela",
+      "language": "en",
+      "genre_ids": [
+        "g_jazz",
+        "g_afro_fusion"
+      ],
+      "moods": [
+        "soulful",
+        "epic",
+        "driving"
+      ],
+      "energy": 6,
+      "danceability": 5,
+      "tempo_feel": 6,
+      "suitable_occasion_ids": [
+        "o_road_trip",
+        "o_chill_sunday"
+      ],
+      "explicit": false,
+      "notes": "Album/year omitted: several releases."
+    },
+    {
+      "id": "s_125",
+      "title": "Doo Be Doo",
+      "artist_id": "a_freshlyground",
+      "album": "Nomvula",
+      "year": 2004,
+      "language": "en",
+      "genre_ids": [
+        "g_afro_fusion"
+      ],
+      "moods": [
+        "playful",
+        "joyful",
+        "groovy"
+      ],
+      "energy": 6,
+      "danceability": 8,
+      "tempo_feel": 6,
+      "suitable_occasion_ids": [
+        "o_braai",
+        "o_sundowners",
+        "o_road_trip",
+        "o_dinner_party"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_126",
+      "title": "I'd Like",
+      "artist_id": "a_freshlyground",
+      "language": "en",
+      "genre_ids": [
+        "g_afro_fusion",
+        "g_indie_rock"
+      ],
+      "moods": [
+        "warm",
+        "uplifting",
+        "laid_back"
+      ],
+      "energy": 5,
+      "danceability": 6,
+      "tempo_feel": 5,
+      "suitable_occasion_ids": [
+        "o_braai",
+        "o_sundowners",
+        "o_chill_sunday",
+        "o_road_trip"
+      ],
+      "explicit": false,
+      "notes": "Album/year omitted: not confident in the exact release."
+    },
+    {
+      "id": "s_127",
+      "title": "Pata Pata",
+      "artist_id": "a_miriam_makeba",
+      "year": 1967,
+      "genre_ids": [
+        "g_afro_fusion"
+      ],
+      "moods": [
+        "joyful",
+        "groovy",
+        "energetic"
+      ],
+      "energy": 7,
+      "danceability": 9,
+      "tempo_feel": 7,
+      "suitable_occasion_ids": [
+        "o_braai",
+        "o_house_party",
+        "o_dinner_party"
+      ],
+      "explicit": false,
+      "notes": "Original recording from 1967; album omitted (appears on several releases)."
+    },
+    {
+      "id": "s_128",
+      "title": "You Can Call Me Al",
+      "artist_id": "a_paul_simon",
+      "album": "Graceland",
+      "year": 1986,
+      "language": "en",
+      "genre_ids": [
+        "g_afro_fusion"
+      ],
+      "moods": [
+        "joyful",
+        "playful",
+        "groovy"
+      ],
+      "energy": 7,
+      "danceability": 9,
+      "tempo_feel": 7,
+      "suitable_occasion_ids": [
+        "o_braai",
+        "o_road_trip",
+        "o_house_party",
+        "o_dinner_party"
+      ],
+      "explicit": false
+    },
+    {
+      "id": "s_129",
+      "title": "Down South",
+      "artist_id": "a_jeremy_loops",
+      "album": "Trading Change",
+      "language": "en",
+      "genre_ids": [
+        "g_afro_fusion",
+        "g_indie_rock"
+      ],
+      "moods": [
+        "uplifting",
+        "warm",
+        "laid_back"
+      ],
+      "energy": 6,
+      "danceability": 7,
+      "tempo_feel": 6,
+      "suitable_occasion_ids": [
+        "o_braai",
+        "o_road_trip",
+        "o_sundowners"
+      ],
+      "explicit": false,
+      "notes": "Year omitted (released 2014 in South Africa, 2015 internationally)."
+    },
+    {
+      "id": "s_130",
+      "title": "Ngawe Mama",
+      "artist_id": "a_bongeziwe_mabandla",
+      "album": "Umlilo",
+      "year": 2012,
+      "language": "xh",
+      "genre_ids": [
+        "g_afro_fusion",
+        "g_singer_songwriter"
+      ],
+      "moods": [
+        "warm",
+        "mellow",
+        "soulful"
+      ],
+      "energy": 3,
+      "danceability": 4,
+      "tempo_feel": 3,
+      "suitable_occasion_ids": [
+        "o_chill_sunday",
+        "o_romantic_dinner",
+        "o_sundowners"
+      ],
+      "explicit": null,
+      "notes": "Title/album/year per MusicBrainz; energy/mood ratings are rough placeholders - adjust after listening."
+    },
+    {
+      "id": "s_131",
+      "title": "Afrique Victime",
+      "artist_id": "a_mdou_moctar",
+      "album": "Afrique Victime",
+      "year": 2021,
+      "genre_ids": [
+        "g_desert_blues",
+        "g_heavy_psych"
+      ],
+      "moods": [
+        "driving",
+        "hypnotic",
+        "energetic"
+      ],
+      "energy": 8,
+      "danceability": 5,
+      "tempo_feel": 7,
+      "suitable_occasion_ids": [
+        "o_road_trip",
+        "o_late_night_drive",
+        "o_pre_gig_warmup"
+      ],
+      "explicit": null
+    }
+  ]
+}

@@ -1,0 +1,462 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "last_updated": "2026-12-10",
+    "license_note": "Facts (artist/title/album/year) compiled from public knowledge and spot-checked against MusicBrainz; ratings are subjective.",
+    "name": "genres",
+    "source": "Hand-curated by project author",
+    "id_prefix": "g_",
+    "curated_ratings": "energy_range and typical_moods are subjective curated guidance.",
+    "record_count": 30
+  },
+  "genres": [
+    {
+      "id": "g_rock",
+      "name": "Rock",
+      "parent_genre_id": null,
+      "description": "Umbrella for guitar-driven popular music.",
+      "typical_moods": [
+        "energetic",
+        "driving"
+      ],
+      "energy_range": {
+        "min": 4,
+        "max": 10
+      }
+    },
+    {
+      "id": "g_psychedelic_rock",
+      "name": "Psychedelic Rock",
+      "parent_genre_id": "g_rock",
+      "description": "Mind-expanding rock from the mid-60s onward: effects-laden guitars, long forms, dreamy or trippy textures.",
+      "typical_moods": [
+        "trippy",
+        "dreamy",
+        "hypnotic"
+      ],
+      "energy_range": {
+        "min": 2,
+        "max": 9
+      }
+    },
+    {
+      "id": "g_heavy_psych",
+      "name": "Heavy Psych",
+      "parent_genre_id": "g_psychedelic_rock",
+      "description": "Loud, fuzzy, jam-oriented psychedelic rock that mixes psych textures with heavy riffs.",
+      "typical_moods": [
+        "hypnotic",
+        "epic",
+        "driving"
+      ],
+      "energy_range": {
+        "min": 5,
+        "max": 9
+      }
+    },
+    {
+      "id": "g_neo_psychedelia",
+      "name": "Neo-Psychedelia",
+      "parent_genre_id": "g_psychedelic_rock",
+      "description": "Modern bands reviving and reshaping 60s psychedelia with contemporary production.",
+      "typical_moods": [
+        "dreamy",
+        "playful",
+        "groovy"
+      ],
+      "energy_range": {
+        "min": 3,
+        "max": 9
+      }
+    },
+    {
+      "id": "g_psychedelic_pop",
+      "name": "Psychedelic Pop",
+      "parent_genre_id": "g_psychedelic_rock",
+      "description": "Melodic, hook-driven pop with psychedelic textures and synths.",
+      "typical_moods": [
+        "dreamy",
+        "euphoric",
+        "groovy"
+      ],
+      "energy_range": {
+        "min": 3,
+        "max": 8
+      }
+    },
+    {
+      "id": "g_space_rock",
+      "name": "Space Rock",
+      "parent_genre_id": "g_psychedelic_rock",
+      "description": "Hypnotic, repetitive and cosmic-sounding rock, often built on long grooves.",
+      "typical_moods": [
+        "hypnotic",
+        "spacey",
+        "epic"
+      ],
+      "energy_range": {
+        "min": 3,
+        "max": 9
+      }
+    },
+    {
+      "id": "g_hard_rock",
+      "name": "Hard Rock",
+      "parent_genre_id": "g_rock",
+      "description": "Riff-based, amplified rock with a heavier edge than standard rock and roll.",
+      "typical_moods": [
+        "driving",
+        "energetic",
+        "gritty"
+      ],
+      "energy_range": {
+        "min": 6,
+        "max": 10
+      }
+    },
+    {
+      "id": "g_heavy_metal",
+      "name": "Heavy Metal",
+      "parent_genre_id": "g_rock",
+      "description": "Loud, riff-centred music that grew out of hard rock in the 1970s.",
+      "typical_moods": [
+        "heavy",
+        "defiant",
+        "epic"
+      ],
+      "energy_range": {
+        "min": 7,
+        "max": 10
+      }
+    },
+    {
+      "id": "g_doom_metal",
+      "name": "Doom Metal",
+      "parent_genre_id": "g_heavy_metal",
+      "description": "Slow, down-tuned, crushingly heavy metal with a dark atmosphere.",
+      "typical_moods": [
+        "heavy",
+        "hypnotic",
+        "gritty"
+      ],
+      "energy_range": {
+        "min": 4,
+        "max": 8
+      }
+    },
+    {
+      "id": "g_stoner_rock",
+      "name": "Stoner Rock",
+      "parent_genre_id": "g_hard_rock",
+      "description": "Slow-to-mid-tempo, fuzzy and groove-heavy riff rock rooted in Black Sabbath and psychedelia.",
+      "typical_moods": [
+        "groovy",
+        "heavy",
+        "hypnotic"
+      ],
+      "energy_range": {
+        "min": 5,
+        "max": 9
+      }
+    },
+    {
+      "id": "g_desert_rock",
+      "name": "Desert Rock",
+      "parent_genre_id": "g_stoner_rock",
+      "description": "Stoner rock subgenre from the Californian desert scene: loose, fuzzy, groove-first.",
+      "typical_moods": [
+        "groovy",
+        "driving",
+        "hypnotic"
+      ],
+      "energy_range": {
+        "min": 4,
+        "max": 9
+      }
+    },
+    {
+      "id": "g_garage_rock",
+      "name": "Garage Rock",
+      "parent_genre_id": "g_rock",
+      "description": "Raw, energetic, stripped-down rock and roll.",
+      "typical_moods": [
+        "gritty",
+        "playful",
+        "energetic"
+      ],
+      "energy_range": {
+        "min": 6,
+        "max": 9
+      }
+    },
+    {
+      "id": "g_blues_rock",
+      "name": "Blues Rock",
+      "parent_genre_id": "g_rock",
+      "description": "Rock built on blues structures and guitar work.",
+      "typical_moods": [
+        "gritty",
+        "warm",
+        "groovy"
+      ],
+      "energy_range": {
+        "min": 4,
+        "max": 9
+      }
+    },
+    {
+      "id": "g_indie_rock",
+      "name": "Indie Rock",
+      "parent_genre_id": "g_rock",
+      "description": "Guitar-based alternative rock with independent roots.",
+      "typical_moods": [
+        "uplifting",
+        "energetic",
+        "warm"
+      ],
+      "energy_range": {
+        "min": 4,
+        "max": 9
+      }
+    },
+    {
+      "id": "g_latin_rock",
+      "name": "Latin Rock",
+      "parent_genre_id": "g_rock",
+      "description": "Rock fused with Latin rhythms and percussion.",
+      "typical_moods": [
+        "groovy",
+        "warm",
+        "sensual"
+      ],
+      "energy_range": {
+        "min": 4,
+        "max": 8
+      }
+    },
+    {
+      "id": "g_funk",
+      "name": "Funk",
+      "parent_genre_id": null,
+      "description": "Rhythm-forward music built on syncopated bass and drums.",
+      "typical_moods": [
+        "groovy",
+        "joyful",
+        "playful"
+      ],
+      "energy_range": {
+        "min": 5,
+        "max": 10
+      }
+    },
+    {
+      "id": "g_psychedelic_funk",
+      "name": "Psychedelic Funk",
+      "parent_genre_id": "g_funk",
+      "description": "Funk with psychedelic effects, extended grooves and trippy textures.",
+      "typical_moods": [
+        "groovy",
+        "dreamy",
+        "laid_back"
+      ],
+      "energy_range": {
+        "min": 3,
+        "max": 8
+      }
+    },
+    {
+      "id": "g_soul",
+      "name": "Soul",
+      "parent_genre_id": null,
+      "description": "Gospel- and R&B-rooted vocal music, often warm and emotive.",
+      "typical_moods": [
+        "soulful",
+        "warm",
+        "romantic"
+      ],
+      "energy_range": {
+        "min": 2,
+        "max": 8
+      }
+    },
+    {
+      "id": "g_jazz",
+      "name": "Jazz",
+      "parent_genre_id": null,
+      "description": "Improvisation-led music from swing to modal jazz; typically relaxed and cool.",
+      "typical_moods": [
+        "laid_back",
+        "cool",
+        "mellow"
+      ],
+      "energy_range": {
+        "min": 1,
+        "max": 7
+      }
+    },
+    {
+      "id": "g_bossa_nova",
+      "name": "Bossa Nova",
+      "parent_genre_id": "g_jazz",
+      "description": "Brazilian blend of samba and cool jazz, light and rhythmic.",
+      "typical_moods": [
+        "laid_back",
+        "romantic",
+        "warm"
+      ],
+      "energy_range": {
+        "min": 2,
+        "max": 8
+      }
+    },
+    {
+      "id": "g_tropicalia",
+      "name": "Tropicalia",
+      "parent_genre_id": null,
+      "description": "1960s Brazilian movement mixing local music with psychedelic rock and avant-garde.",
+      "typical_moods": [
+        "playful",
+        "warm",
+        "trippy"
+      ],
+      "energy_range": {
+        "min": 5,
+        "max": 9
+      }
+    },
+    {
+      "id": "g_reggae",
+      "name": "Reggae",
+      "parent_genre_id": null,
+      "description": "Jamaican genre with off-beat guitar rhythms and heavy bass.",
+      "typical_moods": [
+        "laid_back",
+        "uplifting",
+        "warm"
+      ],
+      "energy_range": {
+        "min": 2,
+        "max": 8
+      }
+    },
+    {
+      "id": "g_afro_fusion",
+      "name": "Afro Fusion",
+      "parent_genre_id": null,
+      "description": "Contemporary African-rooted pop, jazz and rock hybrids (used here for South African acts).",
+      "typical_moods": [
+        "uplifting",
+        "warm",
+        "joyful"
+      ],
+      "energy_range": {
+        "min": 3,
+        "max": 9
+      }
+    },
+    {
+      "id": "g_desert_blues",
+      "name": "Desert Blues",
+      "parent_genre_id": null,
+      "description": "Tuareg and Saharan guitar-led blues and rock.",
+      "typical_moods": [
+        "hypnotic",
+        "driving",
+        "trippy"
+      ],
+      "energy_range": {
+        "min": 5,
+        "max": 9
+      }
+    },
+    {
+      "id": "g_fado",
+      "name": "Fado",
+      "parent_genre_id": null,
+      "description": "Portuguese song form focused on longing and melancholy.",
+      "typical_moods": [
+        "melancholic",
+        "soulful",
+        "romantic"
+      ],
+      "energy_range": {
+        "min": 1,
+        "max": 4
+      }
+    },
+    {
+      "id": "g_chanson",
+      "name": "Chanson",
+      "parent_genre_id": null,
+      "description": "French song tradition, from cabaret to yé-yé and art-pop.",
+      "typical_moods": [
+        "romantic",
+        "nostalgic",
+        "moody"
+      ],
+      "energy_range": {
+        "min": 2,
+        "max": 7
+      }
+    },
+    {
+      "id": "g_electronic",
+      "name": "Electronic",
+      "parent_genre_id": null,
+      "description": "Music built primarily from synthesizers, samples and programmed rhythms.",
+      "typical_moods": [
+        "euphoric",
+        "hypnotic",
+        "groovy"
+      ],
+      "energy_range": {
+        "min": 3,
+        "max": 10
+      }
+    },
+    {
+      "id": "g_canzone_italiana",
+      "name": "Canzone Italiana",
+      "parent_genre_id": null,
+      "description": "Italian-language popular song.",
+      "typical_moods": [
+        "romantic",
+        "warm",
+        "nostalgic"
+      ],
+      "energy_range": {
+        "min": 3,
+        "max": 8
+      }
+    },
+    {
+      "id": "g_film_score",
+      "name": "Film Score",
+      "parent_genre_id": null,
+      "description": "Music composed for films.",
+      "typical_moods": [
+        "cinematic",
+        "epic"
+      ],
+      "energy_range": {
+        "min": 2,
+        "max": 9
+      }
+    },
+    {
+      "id": "g_singer_songwriter",
+      "name": "Singer-Songwriter",
+      "parent_genre_id": null,
+      "description": "Voice-and-instrument-led songs, often intimate and personal.",
+      "typical_moods": [
+        "melancholic",
+        "romantic",
+        "mellow"
+      ],
+      "energy_range": {
+        "min": 1,
+        "max": 6
+      }
+    }
+  ]
+}

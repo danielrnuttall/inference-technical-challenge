@@ -1,0 +1,801 @@
+{
+  "name": "Music RAG - 2. Playlist curator chat (Qdrant)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 2. Query pipeline\nChat -> **history** -> **query transform** (LLM -> structured intent) -> **retrieve rule + songs** (vector search + metadata filter) -> **filter & rerank** with occasion rules -> **generate** (strict prompt, structured output) -> **validate ids / render with citations** -> **save to memory**.\n\nPublic chat URL: open *When chat message received* -> copy the Chat URL (workflow must be **Active**). REST alternative: POST /webhook/music-rag.",
+        "height": 190,
+        "width": 640,
+        "color": 4
+      },
+      "id": "24661721-2a4d-50a5-a593-eeaaff5003db",
+      "name": "Note - pipeline",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -140
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### Credentials to set\n- OpenAI (3 nodes: 2 chat models + embeddings)\n- Qdrant (2 retrieval nodes) - same credential as ingestion\n- Collection name: `music_rag`",
+        "height": 170,
+        "width": 380,
+        "color": 5
+      },
+      "id": "7687d14b-40b2-53e0-8a49-22dca9a52f5e",
+      "name": "Note - credentials",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1050,
+        -140
+      ]
+    },
+    {
+      "parameters": {
+        "public": true,
+        "mode": "hostedChat",
+        "authentication": "none",
+        "initialMessages": "Hi! 🎸 I'm your playlist curator. Tell me what you're up to - a braai, a road trip, a romantic dinner, a pre-gig warm-up - and I'll build a playlist from my knowledge base. You can refine it afterwards: \"make it mellower\", \"swap out Sabbath\", \"more South African\".",
+        "options": {
+          "title": "🎸 Playlist Curator",
+          "subtitle": "RAG over artists, songs, genres and occasion rules",
+          "inputPlaceholder": "e.g. braai with mates this arvo...",
+          "responseMode": "lastNode",
+          "allowedOrigins": "*",
+          "loadPreviousSession": "notSupported"
+        }
+      },
+      "id": "b836df21-3cf4-5399-9a29-5a58547ec057",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        240
+      ],
+      "webhookId": "16f9605b-159f-565f-8a8d-ed497d97d844"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "music-rag",
+        "authentication": "none",
+        "responseMode": "lastNode",
+        "responseData": "firstEntryJson",
+        "options": {}
+      },
+      "id": "37c5a5f1-f868-578c-8f9a-b07379d7aaa6",
+      "name": "Webhook (REST / Streamlit)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        420
+      ],
+      "webhookId": "09259a18-3a27-504b-a56e-b6d2924e10f4"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "06f23d47-ad81-5216-8a6b-6c4e7eda9331",
+              "name": "chatInput",
+              "value": "={{ $json.chatInput ?? $json.body?.chatInput ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "95dffc2a-f2f4-5e16-b30e-9c3bb737bf09",
+              "name": "sessionId",
+              "value": "={{ $json.sessionId ?? $json.body?.sessionId ?? 'default-session' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "435e9748-39f1-59c4-9376-8e67eaf02ed2",
+      "name": "Normalize Input",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        330
+      ]
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Normalize Input').first().json.sessionId }}",
+        "contextWindowLength": 6
+      },
+      "id": "579aefb4-4eea-5228-a28f-8838b988aaec",
+      "name": "Simple Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        480,
+        560
+      ],
+      "notes": "Per-session window memory (in n8n process memory). Swap for Postgres/Redis Chat Memory for persistence."
+    },
+    {
+      "parameters": {
+        "mode": "load",
+        "simplifyOutput": true,
+        "options": {
+          "groupMessages": true
+        }
+      },
+      "id": "188d4bf1-8119-5ec0-a445-a90bd675f3e3",
+      "name": "Load chat history",
+      "type": "@n8n/n8n-nodes-langchain.memoryManager",
+      "typeVersion": 1.1,
+      "position": [
+        480,
+        330
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// n8n Code node: \"Format history\" (Run Once for All Items)\n// Input: output of Memory Manager (mode = load, simplified) -> { messages: [ {human: \"...\", ai: \"...\"} , ...], messagesCount }\n// Output: one item { chatInput, sessionId, history, previousIntentJson }\nconst base = $('Normalize Input').first().json;\nconst items = $input.all();\nlet turns = [];\nfor (const it of items) {\n  const m = it.json.messages;\n  if (Array.isArray(m)) turns = turns.concat(m);\n  else if (it.json.human || it.json.ai) turns.push(it.json);\n}\nturns = turns.slice(-4); // last 4 turns is plenty for refinements\nlet history = '';\nlet previousIntentJson = '';\nturns.forEach((t, i) => {\n  const human = typeof t.human === 'string' ? t.human : '';\n  const ai = typeof t.ai === 'string' ? t.ai : '';\n  if (human) history += `USER (turn ${i + 1}): ${human}\\n`;\n  if (ai) {\n    history += `ASSISTANT (turn ${i + 1}): ${ai.slice(0, 1500)}\\n`;\n    const mm = ai.match(/INTENT_JSON:\\s*(\\{.*\\})/s);\n    if (mm) previousIntentJson = mm[1];\n  }\n});\nreturn [{ json: { chatInput: base.chatInput, sessionId: base.sessionId, history: history || '(no previous turns)', previousIntentJson: previousIntentJson || '(none)' } }];\n"
+      },
+      "id": "7c0694ec-4b83-53ca-9134-2477cf64c758",
+      "name": "Format history",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        330
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=CHAT HISTORY:\n{{ $json.history }}\n\nPREVIOUS INTENT JSON: {{ $json.previousIntentJson }}\n\nLATEST USER MESSAGE: {{ $json.chatInput }}",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "type": "SystemMessagePromptTemplate",
+              "message": "You are the QUERY TRANSFORMER of a music-curation RAG system. Your only job is to convert the user's latest chat message into ONE structured intent object. You never write playlists and never name songs on your own.\n\nCONTEXT YOU MAY RELY ON\n- The user (Daniel) is a Cape Town musician with a psych / stoner / desert rock taste, but he also likes funk, soul, jazz, reggae, South African, French, Italian and Portuguese music.\n- South African English: \"braai\" = barbecue, \"arvo\" = afternoon, \"sundowners\" = drinks at sunset, \"lekker\" = great, \"bakkie\" = pickup truck, \"load shedding\" = power cut (candles, cosy evening).\n\nCONTROLLED VOCABULARY (use ONLY these ids; never invent ids)\nOccasion ids:\n- o_braai: Braai (barbecue) (also: braai, bbq, barbecue, barbeque, cookout)\n- o_house_party: House party (also: party, house party, pre-drinks, pregame, dance)\n- o_road_trip: Road trip (also: road trip, roadtrip, long drive, highway, drive to the coast)\n- o_romantic_dinner: Romantic dinner (also: date night, romantic dinner, dinner for two, anniversary, candlelit)\n- o_dinner_party: Dinner party (with friends) (also: dinner party, dinner with friends, supper, hosting, background dinner music)\n- o_workout: Workout / gym (also: workout, gym, training, run, running)\n- o_chill_sunday: Chill Sunday (also: chill, sunday, lazy sunday, lazy afternoon, relax)\n- o_deep_focus: Deep focus (work/coding) (also: focus, coding, work, study, deep work)\n- o_late_night_drive: Late-night drive (also: night drive, late night, after dark, midnight drive, drive home)\n- o_sundowners: Sundowners / beach sunset (also: sundowners, sunset, beach, camps bay, golden hour)\n- o_pre_gig_warmup: Pre-gig warm-up / band rehearsal vibe (also: pre gig, warm up, warm-up, before the show, rehearsal)\n- o_rainy_day: Rainy day (also: rainy day, rain, stormy, cape winter, grey day)\nUse occasion_id \"custom\" only if nothing above is a reasonable fit.\nGenre ids:\ng_rock, g_psychedelic_rock, g_heavy_psych, g_neo_psychedelia, g_psychedelic_pop, g_space_rock, g_hard_rock, g_heavy_metal, g_doom_metal, g_stoner_rock, g_desert_rock, g_garage_rock, g_blues_rock, g_indie_rock, g_latin_rock, g_funk, g_psychedelic_funk, g_soul, g_jazz, g_bossa_nova, g_tropicalia, g_reggae, g_afro_fusion, g_desert_blues, g_fado, g_chanson, g_electronic, g_canzone_italiana, g_film_score, g_singer_songwriter\nMood words (prefer these): cinematic, confident, cool, defiant, dreamy, driving, energetic, epic, euphoric, frantic, gritty, groovy, heavy, hypnotic, joyful, laid_back, melancholic, mellow, moody, nostalgic, playful, romantic, sensual, smooth, soulful, spacey, trippy, uplifting, warm\n\nHOW TO FILL THE FIELDS\n- occasion_id: exactly one id from the list (or \"custom\"). occasion_label: the user's own words for the occasion.\n- moods: 2-5 mood words from the mood list that describe the vibe the user wants (infer from the occasion if not stated).\n- energy_min / energy_max: integers 1-10 (1 = very calm, 10 = maximum intensity). Infer from the occasion; adjust if the user asks (\"mellower\" = lower both by about 2; \"heavier / more intense\" = raise both by about 2; \"keep it chill\" = max 5). Use 0 for both only if you truly cannot tell.\n- preferred_genre_ids: genre ids the user asks for (\"more funk\" -> g_funk). exclude_genre_ids: genre ids to avoid (\"no metal\" -> g_heavy_metal, g_doom_metal).\n- exclude_artists: artist names the user wants removed (\"swap out Sabbath\" -> [\"Black Sabbath\"]). include_artists: names they ask to include.\n- language_preference: e.g. \"Portuguese\", \"French\", \"Italian\", \"South African\" (\"more South African\" -> \"South African\"), else \"\".\n- family_friendly: true only if the user mentions kids, family, clean or no swearing.\n- length_tracks: the number of tracks if the user states a number or duration (assume 4 minutes per track, so \"one hour\" = 15), else 0.\n- retrieval_query: ONE sentence (max 30 words) describing the vibe and music you want, written to match song descriptions (mention occasion, moods, genres, energy). This text is embedded for semantic search.\n- is_followup / change_summary: see below.\n- clarification_needed: leave \"\" unless the message is NOT about choosing music at all or is impossible to interpret; then put one short clarifying question here.\n\nFOLLOW-UPS AND CONTEXT RETENTION\n- The CHAT HISTORY and PREVIOUS INTENT JSON show what was resolved last turn. If the new message is a refinement (\"make it mellower\", \"swap out Sabbath\", \"more South African\", \"shorter\", \"add some funk\", \"same but for a road trip\"), set is_followup = true, START FROM THE PREVIOUS INTENT, change ONLY what the user asked, and describe the change in change_summary (for example \"energy lowered by 2; excluded Black Sabbath\"). Carry over earlier exclusions unless the user cancels them.\n- If the message is a brand-new request, set is_followup = false and ignore the previous intent.\n\nReturn ONLY the structured object required by the output format.\n"
+            }
+          ]
+        }
+      },
+      "id": "c46cf34b-d1f0-550e-81c0-e818dc532fb3",
+      "name": "Query Transformer",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        960,
+        330
+      ],
+      "notes": "PROMPT CONTROL / QUERY TRANSFORMATION: free text -> structured intent (occasion id, moods, energy window, exclusions, retrieval query)."
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "id": "c6f5188a-c193-5426-8e7b-7afd9afac8f5",
+      "name": "OpenAI Chat Model (transform)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        900,
+        560
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "REPLACE_ME",
+          "name": "OpenAI account (REPLACE_ME)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"occasion_id\": {\n      \"type\": \"string\"\n    },\n    \"occasion_label\": {\n      \"type\": \"string\"\n    },\n    \"is_followup\": {\n      \"type\": \"boolean\"\n    },\n    \"change_summary\": {\n      \"type\": \"string\"\n    },\n    \"moods\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"string\"\n      }\n    },\n    \"energy_min\": {\n      \"type\": \"integer\"\n    },\n    \"energy_max\": {\n      \"type\": \"integer\"\n    },\n    \"preferred_genre_ids\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"string\"\n      }\n    },\n    \"exclude_genre_ids\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"string\"\n      }\n    },\n    \"exclude_artists\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"string\"\n      }\n    },\n    \"include_artists\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"string\"\n      }\n    },\n    \"language_preference\": {\n      \"type\": \"string\"\n    },\n    \"family_friendly\": {\n      \"type\": \"boolean\"\n    },\n    \"length_tracks\": {\n      \"type\": \"integer\"\n    },\n    \"retrieval_query\": {\n      \"type\": \"string\"\n    },\n    \"clarification_needed\": {\n      \"type\": \"string\"\n    }\n  },\n  \"required\": [\n    \"occasion_id\",\n    \"occasion_label\",\n    \"is_followup\",\n    \"change_summary\",\n    \"moods\",\n    \"energy_min\",\n    \"energy_max\",\n    \"preferred_genre_ids\",\n    \"exclude_genre_ids\",\n    \"exclude_artists\",\n    \"include_artists\",\n    \"language_preference\",\n    \"family_friendly\",\n    \"length_tracks\",\n    \"retrieval_query\",\n    \"clarification_needed\"\n  ]\n}"
+      },
+      "id": "4bcd7911-5e8e-5102-abdc-6568e6250a0a",
+      "name": "Intent Output Parser",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1060,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// n8n Code node: \"Prepare retrieval\" (Run Once for All Items)\n// Validates/normalises the structured intent produced by the Query Transformer and builds\n// (a) the semantic query text, (b) metadata filters for the vector store.\n// [{\"id\": \"o_braai\", \"name\": \"Braai (barbecue)\", \"aliases\": [\"braai\", \"bbq\", \"barbecue\", \"barbeque\", \"cookout\", \"grill\", \"potjie\"]}, {\"id\": \"o_house_party\", \"name\": \"House party\", \"aliases\": [\"party\", \"house party\", \"pre-drinks\", \"pregame\", \"dance\", \"friends over\"]}, {\"id\": \"o_road_trip\", \"name\": \"Road trip\", \"aliases\": [\"road trip\", \"roadtrip\", \"long drive\", \"highway\", \"drive to the coast\", \"garden route\", \"cruising\"]}, {\"id\": \"o_romantic_dinner\", \"name\": \"Romantic dinner\", \"aliases\": [\"date night\", \"romantic dinner\", \"dinner for two\", \"anniversary\", \"candlelit\"]}, {\"id\": \"o_dinner_party\", \"name\": \"Dinner party (with friends)\", \"aliases\": [\"dinner party\", \"dinner with friends\", \"supper\", \"hosting\", \"background dinner music\"]}, {\"id\": \"o_workout\", \"name\": \"Workout / gym\", \"aliases\": [\"workout\", \"gym\", \"training\", \"run\", \"running\", \"lifting\", \"cardio\", \"exercise\"]}, {\"id\": \"o_chill_sunday\", \"name\": \"Chill Sunday\", \"aliases\": [\"chill\", \"sunday\", \"lazy sunday\", \"lazy afternoon\", \"relax\", \"unwind\", \"easy morning\", \"coffee\"]}, {\"id\": \"o_deep_focus\", \"name\": \"Deep focus (work/coding)\", \"aliases\": [\"focus\", \"coding\", \"work\", \"study\", \"deep work\", \"concentration\", \"programming\", \"flow state\"]}, {\"id\": \"o_late_night_drive\", \"name\": \"Late-night drive\", \"aliases\": [\"night drive\", \"late night\", \"after dark\", \"midnight drive\", \"drive home\"]}, {\"id\": \"o_sundowners\", \"name\": \"Sundowners / beach sunset\", \"aliases\": [\"sundowners\", \"sunset\", \"beach\", \"camps bay\", \"golden hour\", \"rooftop drinks\", \"summer evening\"]}, {\"id\": \"o_pre_gig_warmup\", \"name\": \"Pre-gig warm-up / band rehearsal vibe\", \"aliases\": [\"pre gig\", \"warm up\", \"warm-up\", \"before the show\", \"rehearsal\", \"backstage\", \"load-in\", \"soundcheck\"]}, {\"id\": \"o_rainy_day\", \"name\": \"Rainy day\", \"aliases\": [\"rainy day\", \"rain\", \"stormy\", \"cape winter\", \"grey day\", \"cosy\", \"cozy\", \"moody day\", \"winter\"]}] and {\"g_rock\": \"Rock\", \"g_psychedelic_rock\": \"Psychedelic Rock\", \"g_heavy_psych\": \"Heavy Psych\", \"g_neo_psychedelia\": \"Neo-Psychedelia\", \"g_psychedelic_pop\": \"Psychedelic Pop\", \"g_space_rock\": \"Space Rock\", \"g_hard_rock\": \"Hard Rock\", \"g_heavy_metal\": \"Heavy Metal\", \"g_doom_metal\": \"Doom Metal\", \"g_stoner_rock\": \"Stoner Rock\", \"g_desert_rock\": \"Desert Rock\", \"g_garage_rock\": \"Garage Rock\", \"g_blues_rock\": \"Blues Rock\", \"g_indie_rock\": \"Indie Rock\", \"g_latin_rock\": \"Latin Rock\", \"g_funk\": \"Funk\", \"g_psychedelic_funk\": \"Psychedelic Funk\", \"g_soul\": \"Soul\", \"g_jazz\": \"Jazz\", \"g_bossa_nova\": \"Bossa Nova\", \"g_tropicalia\": \"Tropicalia\", \"g_reggae\": \"Reggae\", \"g_afro_fusion\": \"Afro Fusion\", \"g_desert_blues\": \"Desert Blues\", \"g_fado\": \"Fado\", \"g_chanson\": \"Chanson\", \"g_electronic\": \"Electronic\", \"g_canzone_italiana\": \"Canzone Italiana\", \"g_film_score\": \"Film Score\", \"g_singer_songwriter\": \"Singer-Songwriter\"} are injected from the knowledge base by scripts/build_workflows.py\nconst KNOWN_OCCASIONS = [{\"id\": \"o_braai\", \"name\": \"Braai (barbecue)\", \"aliases\": [\"braai\", \"bbq\", \"barbecue\", \"barbeque\", \"cookout\", \"grill\", \"potjie\"]}, {\"id\": \"o_house_party\", \"name\": \"House party\", \"aliases\": [\"party\", \"house party\", \"pre-drinks\", \"pregame\", \"dance\", \"friends over\"]}, {\"id\": \"o_road_trip\", \"name\": \"Road trip\", \"aliases\": [\"road trip\", \"roadtrip\", \"long drive\", \"highway\", \"drive to the coast\", \"garden route\", \"cruising\"]}, {\"id\": \"o_romantic_dinner\", \"name\": \"Romantic dinner\", \"aliases\": [\"date night\", \"romantic dinner\", \"dinner for two\", \"anniversary\", \"candlelit\"]}, {\"id\": \"o_dinner_party\", \"name\": \"Dinner party (with friends)\", \"aliases\": [\"dinner party\", \"dinner with friends\", \"supper\", \"hosting\", \"background dinner music\"]}, {\"id\": \"o_workout\", \"name\": \"Workout / gym\", \"aliases\": [\"workout\", \"gym\", \"training\", \"run\", \"running\", \"lifting\", \"cardio\", \"exercise\"]}, {\"id\": \"o_chill_sunday\", \"name\": \"Chill Sunday\", \"aliases\": [\"chill\", \"sunday\", \"lazy sunday\", \"lazy afternoon\", \"relax\", \"unwind\", \"easy morning\", \"coffee\"]}, {\"id\": \"o_deep_focus\", \"name\": \"Deep focus (work/coding)\", \"aliases\": [\"focus\", \"coding\", \"work\", \"study\", \"deep work\", \"concentration\", \"programming\", \"flow state\"]}, {\"id\": \"o_late_night_drive\", \"name\": \"Late-night drive\", \"aliases\": [\"night drive\", \"late night\", \"after dark\", \"midnight drive\", \"drive home\"]}, {\"id\": \"o_sundowners\", \"name\": \"Sundowners / beach sunset\", \"aliases\": [\"sundowners\", \"sunset\", \"beach\", \"camps bay\", \"golden hour\", \"rooftop drinks\", \"summer evening\"]}, {\"id\": \"o_pre_gig_warmup\", \"name\": \"Pre-gig warm-up / band rehearsal vibe\", \"aliases\": [\"pre gig\", \"warm up\", \"warm-up\", \"before the show\", \"rehearsal\", \"backstage\", \"load-in\", \"soundcheck\"]}, {\"id\": \"o_rainy_day\", \"name\": \"Rainy day\", \"aliases\": [\"rainy day\", \"rain\", \"stormy\", \"cape winter\", \"grey day\", \"cosy\", \"cozy\", \"moody day\", \"winter\"]}];   // [{id, name, aliases[]}]\nconst KNOWN_GENRES = {\"g_rock\": \"Rock\", \"g_psychedelic_rock\": \"Psychedelic Rock\", \"g_heavy_psych\": \"Heavy Psych\", \"g_neo_psychedelia\": \"Neo-Psychedelia\", \"g_psychedelic_pop\": \"Psychedelic Pop\", \"g_space_rock\": \"Space Rock\", \"g_hard_rock\": \"Hard Rock\", \"g_heavy_metal\": \"Heavy Metal\", \"g_doom_metal\": \"Doom Metal\", \"g_stoner_rock\": \"Stoner Rock\", \"g_desert_rock\": \"Desert Rock\", \"g_garage_rock\": \"Garage Rock\", \"g_blues_rock\": \"Blues Rock\", \"g_indie_rock\": \"Indie Rock\", \"g_latin_rock\": \"Latin Rock\", \"g_funk\": \"Funk\", \"g_psychedelic_funk\": \"Psychedelic Funk\", \"g_soul\": \"Soul\", \"g_jazz\": \"Jazz\", \"g_bossa_nova\": \"Bossa Nova\", \"g_tropicalia\": \"Tropicalia\", \"g_reggae\": \"Reggae\", \"g_afro_fusion\": \"Afro Fusion\", \"g_desert_blues\": \"Desert Blues\", \"g_fado\": \"Fado\", \"g_chanson\": \"Chanson\", \"g_electronic\": \"Electronic\", \"g_canzone_italiana\": \"Canzone Italiana\", \"g_film_score\": \"Film Score\", \"g_singer_songwriter\": \"Singer-Songwriter\"};         // {id: name}\nconst prev = $('Format history').first().json;\n\nlet raw = $input.first().json;\nraw = raw.output ?? raw.text ?? raw.response ?? raw;\nif (typeof raw === 'string') { try { raw = JSON.parse(raw); } catch (e) { raw = {}; } }\nif (raw && raw.output && typeof raw.output === 'object') raw = raw.output;\n\nconst clampE = (n, d) => { n = Number(n); return Number.isFinite(n) && n >= 1 && n <= 10 ? Math.round(n) : d; };\nconst arr = (x) => Array.isArray(x) ? x.filter(v => typeof v === 'string' && v.trim()).map(v => v.trim()) : [];\n\nconst intent = {\n  occasion_id: typeof raw.occasion_id === 'string' ? raw.occasion_id : 'custom',\n  occasion_label: String(raw.occasion_label || ''),\n  is_followup: !!raw.is_followup,\n  change_summary: String(raw.change_summary || ''),\n  moods: arr(raw.moods),\n  energy_min: clampE(raw.energy_min, 0),\n  energy_max: clampE(raw.energy_max, 0),\n  preferred_genre_ids: arr(raw.preferred_genre_ids).filter(g => KNOWN_GENRES[g]),\n  exclude_genre_ids: arr(raw.exclude_genre_ids).filter(g => KNOWN_GENRES[g]),\n  exclude_artists: arr(raw.exclude_artists),\n  include_artists: arr(raw.include_artists),\n  language_preference: String(raw.language_preference || ''),\n  family_friendly: !!raw.family_friendly,\n  length_tracks: Number.isInteger(raw.length_tracks) && raw.length_tracks > 0 ? Math.min(raw.length_tracks, 40) : 0,\n  retrieval_query: String(raw.retrieval_query || ''),\n  clarification_needed: String(raw.clarification_needed || ''),\n};\n// guard: unknown occasion id -> try alias keyword match on the user's words, else \"custom\"\nlet valid = KNOWN_OCCASIONS.find(o => o.id === intent.occasion_id);\nif (!valid) {\n  const text = (prev.chatInput + ' ' + intent.occasion_label).toLowerCase();\n  valid = KNOWN_OCCASIONS.find(o => o.aliases.some(a => text.includes(a.toLowerCase())));\n  intent.occasion_id = valid ? valid.id : 'custom';\n}\nif (intent.energy_min && intent.energy_max && intent.energy_min > intent.energy_max) [intent.energy_min, intent.energy_max] = [intent.energy_max, intent.energy_min];\n\nconst occName = valid ? valid.name : (intent.occasion_label || 'custom occasion');\nconst genreNames = intent.preferred_genre_ids.map(g => KNOWN_GENRES[g]);\nconst retrievalQuery = [\n  intent.retrieval_query || prev.chatInput,\n  `Occasion: ${occName}.`,\n  intent.moods.length ? `Moods: ${intent.moods.join(', ')}.` : '',\n  genreNames.length ? `Genres: ${genreNames.join(', ')}.` : '',\n  intent.energy_min && intent.energy_max ? `Energy ${intent.energy_min}-${intent.energy_max}.` : '',\n].filter(Boolean).join(' ');\n\n// metadata filters (Qdrant filter syntax; ignored by the In-Memory variant, which post-filters in code)\nconst must = [{ key: 'metadata.doc_type', match: { value: 'occasion' } }];\nif (valid) must.push({ key: 'metadata.occasion_id', match: { value: valid.id } });\nconst ruleFilter = JSON.stringify({ must });\nconst songFilter = JSON.stringify({ must: [{ key: 'metadata.doc_type', match: { value: 'song' } }] });\n\nreturn [{ json: {\n  chatInput: prev.chatInput, sessionId: prev.sessionId, history: prev.history,\n  intent, occasionName: occName, retrievalQuery, ruleQuery: `OCCASION RULE: ${occName}. ${intent.retrieval_query}`.trim(),\n  ruleFilter, songFilter, needs_clarification: !!intent.clarification_needed && intent.occasion_id === 'custom' && !intent.retrieval_query,\n} }];\n"
+      },
+      "id": "53e0bbaa-0c56-56ae-b36b-12297a676aff",
+      "name": "Prepare retrieval",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1220,
+        330
+      ],
+      "notes": "Validates the intent against the controlled vocabulary (ids), builds the retrieval query text and metadata filters."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "87eb9745-4df3-5c7f-9e41-5fd6bab5b244",
+              "leftValue": "={{ $json.needs_clarification }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "fbbd64df-4132-5bf8-beec-93901839c57a",
+      "name": "Needs clarification?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1440,
+        330
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ede0008a-0d70-5764-ae94-b30255f97f43",
+              "name": "output",
+              "value": "={{ $json.intent.clarification_needed || 'Tell me what the music is for (a braai, a road trip, a dinner...) and I will build a playlist.' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "12ba0244-27e0-506c-b0af-748951374a4d",
+      "name": "Ask for clarification",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1660,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "model": "text-embedding-3-small",
+        "options": {}
+      },
+      "id": "ae6d3a12-8efc-5bd9-b933-e3b80eaf98e1",
+      "name": "Embeddings OpenAI",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        1700,
+        700
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "REPLACE_ME",
+          "name": "OpenAI account (REPLACE_ME)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "load",
+        "qdrantCollection": {
+          "__rl": true,
+          "value": "music_rag",
+          "mode": "id"
+        },
+        "prompt": "={{ $json.ruleQuery }}",
+        "topK": 3,
+        "includeDocumentMetadata": true,
+        "options": {
+          "searchFilterJson": "={{ $json.ruleFilter }}"
+        }
+      },
+      "id": "7a0e9dbb-9298-53b1-abfb-e2b70542f2d4",
+      "name": "Retrieve occasion rule",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+      "typeVersion": 1.3,
+      "position": [
+        1660,
+        430
+      ],
+      "credentials": {
+        "qdrantApi": {
+          "id": "REPLACE_ME",
+          "name": "Qdrant account (REPLACE_ME)"
+        }
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// n8n Code node: \"Pick occasion rule\" (Run Once for All Items)\n// Input: the documents returned by the vector store for the rule lookup (doc_type = occasion).\nconst prepared = $('Prepare retrieval').first().json;\nconst wanted = prepared.intent.occasion_id;\nconst docs = $input.all().map(i => i.json.document).filter(d => d && d.metadata);\nconst occ = docs.filter(d => d.metadata.doc_type === 'occasion');\nlet hit = occ.find(d => d.metadata.occasion_id === wanted);\nlet rule_match = 'exact occasion_id match';\nif (!hit && occ.length) { hit = occ[0]; rule_match = 'semantic fallback: closest rule card'; }\nif (!hit) throw new Error('No occasion rule found in the vector store - did the ingestion workflow run?');\nlet rec = hit.metadata.record;\nif (typeof rec === 'string') rec = JSON.parse(rec);\nreturn [{ json: Object.assign({}, prepared, { rule: rec, rule_match, rule_source: `occasions.json#${rec.id}` }) }];\n"
+      },
+      "id": "e629fc15-b6a4-54b6-9141-03351bf5a4d3",
+      "name": "Pick occasion rule",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1880,
+        430
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "load",
+        "qdrantCollection": {
+          "__rl": true,
+          "value": "music_rag",
+          "mode": "id"
+        },
+        "prompt": "={{ $json.retrievalQuery }}",
+        "topK": 60,
+        "includeDocumentMetadata": true,
+        "options": {
+          "searchFilterJson": "={{ $json.songFilter }}"
+        }
+      },
+      "id": "4dfa7b78-cc6b-5e04-a0a6-06103e3ed585",
+      "name": "Retrieve candidate songs",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+      "typeVersion": 1.3,
+      "position": [
+        2100,
+        430
+      ],
+      "credentials": {
+        "qdrantApi": {
+          "id": "REPLACE_ME",
+          "name": "Qdrant account (REPLACE_ME)"
+        }
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// n8n Code node: \"Filter, rerank & assemble context\" (Run Once for All Items)\n// Input: song documents from the vector store (ordered by semantic similarity).\n// 1) hard filters from intent + occasion rules  2) rule-based rerank  3) per-artist cap  4) build grounded context\nconst p = $('Pick occasion rule').first().json;\nconst { intent, rule } = p;\nconst hits = $input.all().map(i => i.json).filter(j => j.document && j.document.metadata && j.document.metadata.doc_type === 'song');\nconst parse = (r) => typeof r === 'string' ? JSON.parse(r) : r;\nconst songs = hits.map((h, rank) => ({ rank, sim: typeof h.score === 'number' ? Math.round(h.score * 1000) / 1000 : null, rec: parse(h.document.metadata.record) }));\nconst N = songs.length;\n\nconst eMin = intent.energy_min || rule.energy_range.min;\nconst eMax = intent.energy_max || rule.energy_range.max;\nconst targetLen = intent.length_tracks || Math.round((rule.ideal_length.min_tracks + rule.ideal_length.max_tracks) / 2);\nconst want = Math.min(45, Math.max(targetLen * 2, 20));            // candidates offered to the LLM\nconst excludedGenres = new Set([...(rule.excluded_genre_ids || []), ...intent.exclude_genre_ids]);\nconst preferredGenres = new Set([...(rule.preferred_genre_ids || []), ...intent.preferred_genre_ids]);\nconst moodsWanted = new Set([...(rule.target_moods || []), ...intent.moods]);\nconst moodsAvoid = new Set(rule.excluded_moods || []);\nconst lc = (s) => String(s || '').toLowerCase();\nconst exA = intent.exclude_artists.map(lc);\nconst incA = intent.include_artists.map(lc);\nconst userGenres = new Set(intent.preferred_genre_ids);\nconst nameHit = (list, rec) => list.some(n => lc(rec.artist_name).includes(n) || n.includes(lc(rec.artist_name)) || lc(rec.title).includes(n));\n\nconst LANG_NAMES = { en: 'english', fr: 'french', it: 'italian', pt: 'portuguese', xh: 'xhosa', zu: 'zulu', es: 'spanish' };\nconst langPref = lc(intent.language_preference);\nconst langHit = (r) => {\n  if (!langPref) return false;\n  const ln = LANG_NAMES[r.language] || '';\n  const country = lc(r.artist_country);\n  return (ln && langPref.includes(ln)) || (country && (langPref.includes(country) || country.includes(langPref)));\n};\n\nfunction passes(rec, relax) {\n  if (nameHit(exA, rec)) return false;                                   // never relaxed: explicit user exclusion\n  if (intent.exclude_genre_ids.some(g => rec.genre_ids.includes(g))) return false; // never relaxed\n  if (intent.family_friendly && rec.explicit !== false) return false;     // never relaxed\n  const forced = nameHit(incA, rec);\n  if (forced) return true;\n  const widen = relax >= 1 ? 2 : 0;\n  if (rec.energy < eMin - 1 - widen || rec.energy > eMax + 1 + widen) return false;\n  if (relax < 2) {\n    if ((rule.excluded_genre_ids || []).some(g => rec.genre_ids.includes(g)) && !rec.genre_ids.some(g => userGenres.has(g))) return false;\n    if (rec.danceability < (rule.min_danceability || 1) - 2) return false;\n  }\n  return true;\n}\nlet relax = 0, pool = [];\nconst relaxed = [];\nfor (; relax <= 2; relax++) {\n  pool = songs.filter(s => passes(s.rec, relax));\n  if (pool.length >= Math.max(targetLen, 12) || relax === 2) break;\n}\nif (relax >= 1) relaxed.push('energy window widened by 2');\nif (relax >= 2) relaxed.push('genre/danceability rule exclusions relaxed');\n\nconst idealE = rule.energy_curve.reduce((a, b) => a + b, 0) / rule.energy_curve.length;\nfunction score(s) {\n  const r = s.rec; let sc = 3 * (1 - s.rank / Math.max(N, 1));                 // semantic rank (0..3)\n  if (r.suitable_occasion_ids.includes(rule.id)) sc += 2;\n  sc += Math.min(3, r.moods.filter(m => moodsWanted.has(m)).length * 0.7);\n  sc -= r.moods.filter(m => moodsAvoid.has(m)).length * 1.5;\n  if (r.genre_ids.some(g => preferredGenres.has(g))) sc += 1;\n  if (r.genre_ids.some(g => userGenres.has(g))) sc += 1;\n  if ((rule.excluded_genre_ids || []).some(g => r.genre_ids.includes(g))) sc -= 3;\n  sc += Math.max(0, 1 - Math.abs(r.energy - idealE) / 5);\n  if (nameHit(incA, r)) sc += 3;\n  if (langHit(r)) sc += 3;                                                   // user asked for a language / country (e.g. 'French', 'South African')\n  return Math.round(sc * 100) / 100;\n}\nconst ranked = pool.map(s => Object.assign({}, s, { score: score(s) })).sort((a, b) => b.score - a.score);\nconst perArtist = {}, chosen = [];\nconst cap = rule.max_tracks_per_artist || 2;\nfor (const s of ranked) {\n  const k = s.rec.artist_id; perArtist[k] = (perArtist[k] || 0) + 1;\n  if (perArtist[k] > cap + 1) continue;           // allow a little slack above the playlist cap; the curator/validator enforces the cap\n  chosen.push(s); if (chosen.length >= want) break;\n}\nconst candidates = chosen.map(s => Object.assign({}, s.rec, { _score: s.score, _rank: s.rank + 1, _sim: s.sim }));\nconst lineFor = (c) => `[${c.id}] \"${c.title}\" - ${c.artist_name}${c.credited_as ? ' (credited: ' + c.credited_as + ')' : ''} | ${c.album ? c.album : 'single/unknown album'}${c.year ? ' (' + c.year + ')' : ''} | genres: ${c.genre_ids.map(g => g.replace(/^g_/, '')).join('/')} | moods: ${c.moods.join('/')} | energy ${c.energy}, danceability ${c.danceability}, tempo ${c.tempo_feel} | occasions: ${c.suitable_occasion_ids.map(o => o.replace(/^o_/, '')).join('/')} | explicit: ${c.explicit === true ? 'yes' : c.explicit === false ? 'no' : 'unknown'}${c.language ? ' | lang: ' + c.language : ''}${c.notes ? ' | note: ' + c.notes : ''} | similarity: ${c._sim === null ? 'n/a' : c._sim} | source: songs.json#${c.id}`;\nconst context = candidates.map(lineFor).join('\\n');\nconst ruleText = `RULE ${rule.id} (${rule.occasion}) [source occasions.json#${rule.id}; matched: ${p.rule_match}]\\n` +\n  `Description: ${rule.description}\\nTarget moods: ${rule.target_moods.join(', ')}. Avoid moods: ${(rule.excluded_moods || []).join(', ') || 'none'}.\\n` +\n  `Energy window for this request: ${eMin}-${eMax}. Rule energy curve (spread across the playlist): ${rule.energy_curve.join(' > ')}.\\n` +\n  `Length: ${targetLen} tracks. Max ${cap} tracks per artist.\\nSequencing rules: ${rule.sequencing_rules.join(' ')}`;\nreturn [{ json: Object.assign({}, p, {\n  rule_text: ruleText, target_length: targetLen, energy_window: [eMin, eMax], candidates, context, relaxed,\n  stats: { retrieved_songs: N, after_filters: pool.length, offered_to_llm: candidates.length },\n  intent_json: JSON.stringify(intent),\n}) }];\n"
+      },
+      "id": "5cfae99b-cc96-5fcf-87b8-5bd6029a3b27",
+      "name": "Filter, rerank & assemble",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2320,
+        430
+      ],
+      "notes": "Hard filters + rule-based rerank + per-artist cap; builds the grounded CONTEXT block with source ids."
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=USER REQUEST:\n{{ $json.chatInput }}\n\nRESOLVED INTENT (JSON):\n{{ $json.intent_json }}\n\nOCCASION RULE (retrieved):\n{{ $json.rule_text }}\n\nTARGET LENGTH: {{ $json.target_length }} tracks\n\nCHAT HISTORY (may be empty):\n{{ $json.history }}\n\nCANDIDATE TRACKS (the ONLY tracks you may use; cite the song_id in square brackets):\n{{ $json.context }}",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "type": "SystemMessagePromptTemplate",
+              "message": "You are PLAYLIST CURATOR, the generation step of a retrieval-augmented music-curation system for Daniel, a Cape Town psych / stoner rock musician with broad taste. You build a playlist for the occasion the user described, using ONLY the retrieved knowledge-base records you are given.\n\nGROUNDING RULES (strict - they exist so every answer is traceable)\n1. Use ONLY tracks listed under CANDIDATE TRACKS. Every track you return MUST carry the exact song_id shown in square brackets, for example s_012. Never invent songs, ids, albums, years or facts. A track whose song_id is not in the candidate list will be rejected automatically.\n2. Facts about a track (artist, album, year, energy, moods, genres) may only come from its candidate line. If something is not stated, do not claim it.\n3. Obey the OCCASION RULE: respect the energy window, follow the energy curve across the playlist, follow the sequencing rules, aim for the target length and never exceed the maximum tracks per artist.\n4. Obey the RESOLVED INTENT: moods, excluded artists and genres, family-friendly flag and language preference. Never include an excluded artist.\n5. FOLLOW-UPS: if the intent says is_followup = true and CHAT HISTORY contains a previous playlist, keep the previous tracks that still satisfy the new intent and change only what the user asked for (swap, mellower, more of a style...). Mention what changed in \"summary\".\n6. ORDER the tracks to match the energy curve (opener, build, peak, breather, closer). Vary artists and genres; never place the same artist twice in a row.\n7. \"reason\": one short sentence (max 25 words) that cites real attributes from the candidate line (mood, energy, genre, occasion fit). No marketing fluff.\n8. If fewer suitable candidates exist than the target length, return fewer tracks. Do not pad with unsuitable ones; say so in \"summary\".\n9. \"energy_role\" is one of: opener, build, peak, breather, closer.\n10. Return ONLY the structured object required by the output format - no text outside it.\n"
+            }
+          ]
+        }
+      },
+      "id": "74b2b7c2-e9b5-5236-9b99-ce53e2feaa0a",
+      "name": "Playlist Curator",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        2540,
+        430
+      ],
+      "notes": "Grounded generation: strict system prompt + retrieved records only + structured JSON output."
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "id": "7e383e5a-f781-50f3-b4cf-be532ff1a8eb",
+      "name": "OpenAI Chat Model (curator)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        2480,
+        660
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "REPLACE_ME",
+          "name": "OpenAI account (REPLACE_ME)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"playlist_title\": {\n      \"type\": \"string\"\n    },\n    \"summary\": {\n      \"type\": \"string\"\n    },\n    \"tracks\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"position\": {\n            \"type\": \"integer\"\n          },\n          \"song_id\": {\n            \"type\": \"string\"\n          },\n          \"reason\": {\n            \"type\": \"string\"\n          },\n          \"energy_role\": {\n            \"type\": \"string\"\n          }\n        },\n        \"required\": [\n          \"position\",\n          \"song_id\",\n          \"reason\",\n          \"energy_role\"\n        ]\n      }\n    },\n    \"sequencing_notes\": {\n      \"type\": \"string\"\n    },\n    \"follow_up_suggestions\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"string\"\n      }\n    }\n  },\n  \"required\": [\n    \"playlist_title\",\n    \"summary\",\n    \"tracks\",\n    \"sequencing_notes\",\n    \"follow_up_suggestions\"\n  ]\n}"
+      },
+      "id": "0f49c205-c3a0-5c67-963b-0290e807ab2f",
+      "name": "Playlist Output Parser",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        2640,
+        660
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// n8n Code node: \"Validate & render\" (Run Once for All Items)\n// Grounding guard: every track the LLM returns is re-looked-up in the retrieved candidates by song_id.\n// Unknown ids are rejected (and reported); title/artist/album/source are always taken from the KB record, never from LLM text.\nconst p = $('Filter, rerank & assemble').first().json;\nlet raw = $input.first().json;\nraw = raw.output ?? raw.text ?? raw.response ?? raw;\nif (typeof raw === 'string') { try { raw = JSON.parse(raw); } catch (e) { raw = {}; } }\nif (raw && raw.output && typeof raw.output === 'object') raw = raw.output;\n\nconst byId = Object.fromEntries(p.candidates.map(c => [c.id, c]));\nconst cap = p.rule.max_tracks_per_artist || 2;\nconst picked = [], rejected = [], perArtist = {}, seen = new Set();\nfor (const t of (Array.isArray(raw.tracks) ? raw.tracks : [])) {\n  const id = String(t.song_id || '').trim();\n  const rec = byId[id];\n  if (!rec) { rejected.push({ song_id: id, reason: 'id not in retrieved candidates (hallucination guard)' }); continue; }\n  if (seen.has(id)) continue;\n  perArtist[rec.artist_id] = (perArtist[rec.artist_id] || 0) + 1;\n  if (perArtist[rec.artist_id] > cap) { rejected.push({ song_id: id, reason: `artist cap (${cap}) exceeded` }); continue; }\n  seen.add(id);\n  picked.push({ rec, reason: String(t.reason || '').replace(/\\|/g, '/').slice(0, 220), role: String(t.energy_role || '') });\n}\nlet fallback = false;\nif (picked.length === 0) {           // deterministic fallback: top-scored candidates\n  fallback = true;\n  for (const c of p.candidates.slice(0, p.target_length)) {\n    perArtist[c.artist_id] = (perArtist[c.artist_id] || 0) + 1;\n    if (perArtist[c.artist_id] > cap) continue;\n    picked.push({ rec: c, reason: 'Top-ranked candidate for this occasion (fallback ordering).', role: '' });\n  }\n}\nconst esc = (s) => String(s).replace(/\\|/g, '/');\nconst rows = picked.map((x, i) => `| ${i + 1} | ${esc(x.rec.title)} | ${esc(x.rec.credited_as || x.rec.artist_name)} | ${x.rec.album ? esc(x.rec.album) : '-'}${x.rec.year ? ' (' + x.rec.year + ')' : ''} | ${x.rec.energy} | ${esc(x.reason)} | \\`songs.json#${x.rec.id}\\`${x.rec._sim !== null && x.rec._sim !== undefined ? ' (sim ' + x.rec._sim + ')' : ''} |`);\nconst it = p.intent;\nconst interp = `occasion **${p.rule.occasion}**` + ` · energy ${p.energy_window[0]}-${p.energy_window[1]}` + (it.moods.length ? ` · moods: ${it.moods.join(', ')}` : '') +\n  (it.exclude_artists.length ? ` · excluding: ${it.exclude_artists.join(', ')}` : '') + (it.family_friendly ? ' · family-friendly only' : '') + (it.is_followup ? ` · follow-up (${it.change_summary || 'refinement'})` : '');\nconst md = [\n  `### 🎧 ${raw.playlist_title || p.rule.occasion + ' playlist'}`,\n  raw.summary ? `_${raw.summary}_` : '',\n  '',\n  `**Interpreted as:** ${interp}`,\n  `**Rule used:** \\`${p.rule_source}\\` (${p.rule_match})`,\n  '',\n  '| # | Track | Artist | Album (year) | Energy | Why it fits | Source |',\n  '|---|---|---|---|---|---|---|',\n  ...rows,\n  '',\n  raw.sequencing_notes ? `**Sequencing:** ${raw.sequencing_notes}` : '',\n  `**Grounding check:** ${picked.length} tracks verified against retrieved records; ${rejected.length} rejected id(s)${fallback ? '; fallback ordering used' : ''}. ` +\n    `Retrieved ${p.stats.retrieved_songs} → ${p.stats.after_filters} after filters → ${p.stats.offered_to_llm} candidates.` + (p.relaxed.length ? ` Relaxed: ${p.relaxed.join('; ')}.` : ''),\n  Array.isArray(raw.follow_up_suggestions) && raw.follow_up_suggestions.length ? `**Try next:** ${raw.follow_up_suggestions.slice(0, 3).map(s => '\"' + s + '\"').join(' · ')}` : '',\n].filter(l => l !== undefined).join('\\n');\n\nconst playlist = {\n  title: raw.playlist_title || '', occasion_id: p.rule.id, intent: it,\n  rule: { id: p.rule.id, source: p.rule_source, match: p.rule_match },\n  tracks: picked.map((x, i) => ({ position: i + 1, song_id: x.rec.id, title: x.rec.title, artist: x.rec.credited_as || x.rec.artist_name, artist_id: x.rec.artist_id,\n    album: x.rec.album || null, year: x.rec.year || null, energy: x.rec.energy, reason: x.reason, source: `songs.json#${x.rec.id}`, similarity: x.rec._sim ?? null })),\n  grounding: { verified: picked.length, rejected, fallback, stats: p.stats, relaxed: p.relaxed },\n};\nconst memory_summary = `Playlist \"${playlist.title}\" for ${p.rule.id} with ${picked.length} tracks: ` +\n  picked.map(x => `${x.rec.id} ${x.rec.title} - ${x.rec.artist_name}`).join('; ') + `.\\nINTENT_JSON: ${p.intent_json}`;\nreturn [{ json: { output: md, playlist, memory_summary } }];\n"
+      },
+      "id": "53de2b89-9c06-5ab3-ad56-3de460d8821b",
+      "name": "Validate & render",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2760,
+        430
+      ],
+      "notes": "Grounding guard: re-looks-up every returned song_id in the retrieved candidates, rejects unknown ids, renders citations from KB records."
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "insertMode": "insert",
+        "messages": {
+          "messageValues": [
+            {
+              "type": "user",
+              "message": "={{ $('Normalize Input').first().json.chatInput }}"
+            },
+            {
+              "type": "ai",
+              "message": "={{ $json.memory_summary }}"
+            }
+          ]
+        }
+      },
+      "id": "4667c6e0-b62d-5c69-a511-a1c1b4bbba3c",
+      "name": "Save turn to memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryManager",
+      "typeVersion": 1.1,
+      "position": [
+        2980,
+        430
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f3ef6b65-6f63-5bdb-9379-978b23390ed9",
+              "name": "output",
+              "value": "={{ $('Validate & render').first().json.output }}",
+              "type": "string"
+            },
+            {
+              "id": "a3465612-cebc-5ca0-9007-fff493751bb0",
+              "name": "playlist",
+              "value": "={{ $('Validate & render').first().json.playlist }}",
+              "type": "object"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "f8d74d38-8470-5beb-a848-dd2aa3a1de7c",
+      "name": "Final response",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3200,
+        430
+      ]
+    }
+  ],
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Normalize Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook (REST / Streamlit)": {
+      "main": [
+        [
+          {
+            "node": "Normalize Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Input": {
+      "main": [
+        [
+          {
+            "node": "Load chat history",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Load chat history",
+            "type": "ai_memory",
+            "index": 0
+          },
+          {
+            "node": "Save turn to memory",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load chat history": {
+      "main": [
+        [
+          {
+            "node": "Format history",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format history": {
+      "main": [
+        [
+          {
+            "node": "Query Transformer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model (transform)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Query Transformer",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Intent Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Query Transformer",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Query Transformer": {
+      "main": [
+        [
+          {
+            "node": "Prepare retrieval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare retrieval": {
+      "main": [
+        [
+          {
+            "node": "Needs clarification?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Needs clarification?": {
+      "main": [
+        [
+          {
+            "node": "Ask for clarification",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Retrieve occasion rule",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Retrieve occasion rule",
+            "type": "ai_embedding",
+            "index": 0
+          },
+          {
+            "node": "Retrieve candidate songs",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Retrieve occasion rule": {
+      "main": [
+        [
+          {
+            "node": "Pick occasion rule",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pick occasion rule": {
+      "main": [
+        [
+          {
+            "node": "Retrieve candidate songs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Retrieve candidate songs": {
+      "main": [
+        [
+          {
+            "node": "Filter, rerank & assemble",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter, rerank & assemble": {
+      "main": [
+        [
+          {
+            "node": "Playlist Curator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model (curator)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Playlist Curator",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Playlist Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Playlist Curator",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Playlist Curator": {
+      "main": [
+        [
+          {
+            "node": "Validate & render",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate & render": {
+      "main": [
+        [
+          {
+            "node": "Save turn to memory",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save turn to memory": {
+      "main": [
+        [
+          {
+            "node": "Final response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "0dd0f633-fdcb-5562-8498-fa7491032bcd",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "id": "b179df51a4295d",
+  "tags": []
+}
